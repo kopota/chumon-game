@@ -6,7 +6,7 @@
   <title>注文の多すぎるゲーム - Online Cafe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --espresso: #3E2723;
@@ -19,6 +19,7 @@
       --terracotta: #C26A4A;
       --terracotta-dark: #A05236;
       --gold: #C89B3C;
+      --cafe-teal: #1E9C9C;
       --text: #2F1F1B;
       --text-muted: #75615A;
       --border: #DFD3C3;
@@ -26,10 +27,7 @@
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -43,7 +41,6 @@
       flex-direction: column;
     }
 
-    /* Header */
     header {
       background: var(--espresso);
       color: var(--cream);
@@ -58,20 +55,13 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-family: 'Playfair Display', 'Noto Sans JP', serif;
       font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: 0.03em;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       background: rgba(255, 253, 249, 0.14);
@@ -81,32 +71,23 @@
       padding: 6px 10px;
       font-size: 0.9rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background 0.2s;
     }
 
-    .icon-btn:hover {
-      background: rgba(255, 253, 249, 0.26);
-    }
-
-    /* Container */
     main {
       flex: 1;
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 18px 14px 64px;
     }
 
     .card {
       background: var(--cream);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px 20px;
+      padding: 20px 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-chalk {
@@ -114,503 +95,459 @@
       color: #F5EFE6;
       border: 4px solid #8C6D46;
       border-radius: var(--radius);
-      padding: 22px 20px;
+      padding: 20px 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    h1, h2, h3 {
-      margin: 0 0 12px;
-      font-weight: 700;
-    }
-
-    .title-serif {
-      font-family: 'Playfair Display', 'Noto Sans JP', serif;
-      letter-spacing: 0.04em;
-    }
-
-    .subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
+    h1, h2, h3 { margin: 0 0 10px; font-weight: 700; }
+    .title-serif { font-family: 'Playfair Display', 'Noto Sans JP', serif; letter-spacing: 0.04em; }
+    .subtitle { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5; }
 
     .badge {
       display: inline-block;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: var(--latte-dark);
       color: var(--espresso);
     }
+    .badge-master { background: var(--gold); color: #fff; }
+    .badge-room { background: var(--sage); color: #fff; font-family: monospace; font-size: 0.85rem; }
 
-    .badge-master {
-      background: var(--gold);
-      color: #fff;
-    }
-
-    .badge-room {
-      background: var(--sage);
-      color: #fff;
-      font-family: monospace;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-    }
-
-    /* Buttons */
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 14px;
       border: none;
       border-radius: 12px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform 0.08s, opacity 0.2s, background 0.2s;
+      gap: 6px;
       font-family: inherit;
     }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--espresso); color: var(--cream); }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-terracotta { background: var(--terracotta); color: #fff; }
+    .btn-teal { background: var(--cafe-teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: transparent; color: var(--espresso); border: 1.5px solid var(--espresso); }
+    .btn-sm { width: auto; padding: 7px 11px; font-size: 0.82rem; border-radius: 9px; }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row > .btn { flex: 1; min-width: 120px; }
 
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--espresso);
-      color: var(--cream);
-    }
-    .btn-primary:hover { background: var(--espresso-light); }
-
-    .btn-sage {
-      background: var(--sage);
-      color: #fff;
-    }
-    .btn-sage:hover { background: var(--sage-dark); }
-
-    .btn-terracotta {
-      background: var(--terracotta);
-      color: #fff;
-    }
-    .btn-terracotta:hover { background: var(--terracotta-dark); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--espresso);
-      border: 1.5px solid var(--espresso);
-    }
-    .btn-outline:hover { background: var(--latte); }
-
-    .btn-sm {
-      width: auto;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      border-radius: 9px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-row > .btn {
-      flex: 1;
-      min-width: 130px;
-    }
-
-    /* Inputs */
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--espresso);
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select {
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--espresso); }
+    input[type="text"], input[type="password"], select {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text);
       font-family: inherit;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--espresso);
-    }
-
-    /* Screens */
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* Player list in Lobby */
-    .player-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* LEVEL 1〜7 ボード */
+    .level-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .level-tile {
+      background: var(--cafe-teal);
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.45;
+      border: 2px solid transparent;
+    }
+    .level-tile .lv-num { display: block; font-size: 1.05rem; line-height: 1.1; }
+    .level-tile.current {
+      opacity: 1;
+      border-color: var(--espresso);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(30, 156, 156, 0.35);
+    }
+    .level-tile.cleared {
+      background: #E9A825;
+      opacity: 1;
+      color: #3E2723;
     }
 
+    /* ロビー参加者一覧 */
+    .player-list { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
     .player-item {
       background: var(--latte);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-
-    .player-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
+    .seat-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--espresso); color: var(--cream);
+      font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center;
     }
 
-    .seat-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--espresso);
-      color: var(--cream);
-      font-size: 0.78rem;
-      display: inline-flex;
+    /* 生存・脱落（3Dフリップ・ミープルアイコン） */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .status-chip {
+      background: #F4C38D;
+      border: 2px solid #D99B58;
+      color: #3E2723;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-chip.eliminated {
+      background: #1E9C9C;
+      border-color: #147373;
+      color: #fff;
+      opacity: 0.88;
+    }
+    .status-chip.active-turn {
+      outline: 3px solid var(--terracotta);
+    }
+
+    .meeple-flip {
+      width: 56px;
+      height: 56px;
+      perspective: 600px;
+      flex-shrink: 0;
+    }
+    .meeple-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .status-chip.eliminated .meeple-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .meeple-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
       align-items: center;
       justify-content: center;
     }
-
-    /* Game View */
-    .turn-banner {
-      background: var(--espresso);
-      color: var(--cream);
-      border-radius: 12px;
-      padding: 12px 16px;
-      text-align: center;
-      margin-bottom: 14px;
-      font-weight: 700;
+    .meeple-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
+    .meeple-back { transform: rotateY(180deg); }
 
-    .turn-banner.is-my-turn {
-      background: var(--terracotta);
-    }
-
-    .field-stack {
-      background: var(--latte);
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      min-height: 92px;
-    }
-
-    .field-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+    .status-chip-info {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .status-chip-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .played-chips {
+    /* 他の人の手札枚数ミニカード */
+    .mini-hand-row {
       display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 3px;
       flex-wrap: wrap;
-      gap: 6px;
+    }
+    .mini-card-icon {
+      display: inline-block;
+      width: 11px;
+      height: 15px;
+      border-radius: 2px;
+      border: 1.5px solid #3E2723;
+      background: #FFFDF9;
+    }
+    .mini-card-icon.done {
+      background: #6B8E78;
+      border-color: #52705D;
     }
 
-    .chip {
-      background: var(--cream);
-      border: 1.5px solid var(--espresso);
-      color: var(--espresso);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.85rem;
+    /* オーダーシート背景 ＋ お題テキスト重ね表示 */
+    .order-sheet-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: url('order_sheet.png') center / contain no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-sheet-text {
+      position: absolute;
+      top: 43%;
+      left: 33%;
+      width: 34%;
+      height: 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #2F1F1B;
       font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      padding: 2px;
+      pointer-events: none;
     }
+    .order-sheet-text.size-lg { font-size: 1.15rem; }
+    .order-sheet-text.size-md { font-size: 0.92rem; }
+    .order-sheet-text.size-sm { font-size: 0.76rem; }
+    .order-sheet-text.size-xs { font-size: 0.64rem; line-height: 1.15; }
 
-    .chip.latest {
-      background: var(--espresso);
-      color: var(--cream);
+    /* オーダーシートの「計」の線に載せる値段 */
+    .order-sheet-price {
+      position: absolute;
+      bottom: 18%;
+      right: 33%;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #5D4037;
+      pointer-events: none;
+      white-space: nowrap;
     }
+    .order-sheet-price.price-sm { font-size: 0.62rem; }
 
-    .hand-grid {
+    /* 手札オーダーシート */
+    .hand-grid-sheets {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
-
-    .order-card {
-      background: #FFFDF9;
-      border: 2px solid var(--espresso);
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--espresso);
+    .hand-sheet-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 0;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--espresso);
-      transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
-      min-height: 76px;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      transition: transform 0.12s;
+    }
+    .hand-sheet-btn:active { transform: scale(0.96); }
+    .hand-sheet-btn.disabled { opacity: 0.45; pointer-events: none; }
+    .hand-sheet-btn.revealed::after {
+      content: "済";
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-14deg);
+      background: rgba(194, 106, 74, 0.92);
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
-      word-break: break-word;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
     }
 
-    .order-card:hover {
+    /* 真ん中の共通札（対応済オーダー一覧） */
+    .common-orders-box {
       background: var(--latte);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 0 var(--espresso);
-    }
-
-    .order-card:active {
-      transform: translateY(1px);
-      box-shadow: 0 1px 0 var(--espresso);
-    }
-
-    .order-card.disabled {
-      opacity: 0.5;
-      pointer-events: none;
-    }
-
-    .scoreboard {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 8px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px;
       margin-bottom: 14px;
     }
+    .common-total-badge {
+      background: var(--espresso);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .common-orders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .common-sheet-item { position: relative; text-align: center; }
+    .common-sheet-owner {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: -6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    .score-pill {
-      background: var(--latte);
-      border: 1px solid var(--border);
+    /* Special Ability Bar */
+    .special-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .special-btn {
+      background: #FFF7E6;
+      border: 2px solid var(--gold);
+      color: var(--espresso);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.82rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .special-btn.used {
+      background: #EAE4DA;
+      border-color: #C7BEB0;
+      color: #8C8276;
+      text-decoration: line-through;
+      cursor: not-allowed;
     }
 
-    .score-pill.active-turn {
-      border-color: var(--terracotta);
-      background: #FCEEE8;
+    .turn-banner {
+      background: var(--espresso);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      margin-bottom: 12px;
       font-weight: 700;
     }
+    .turn-banner.my-turn { background: var(--terracotta); }
+    .turn-banner.cleared { background: var(--gold); color: #3E2723; }
+    .turn-banner.failed { background: #9E2A2B; }
 
-    .score-pill { gap: 8px; }
-    .score-pill-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-    .score-pill-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .meeple-flip { width: 44px; height: 44px; perspective: 600px; flex-shrink: 0; }
-    .meeple-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .score-pill.eliminated .meeple-flip-inner { transform: rotateY(180deg); }
-    .meeple-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; }
-    .meeple-face img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .meeple-back { transform: rotateY(180deg); }
-
-    /* Drawer / Hamburger Menu */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(47, 31, 27, 0.45);
-      z-index: 200;
-      display: none;
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(47, 31, 27, 0.5); z-index: 200; display: none;
     }
-
-    .drawer-backdrop.open { display: block; }
+    .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
+    .modal-backdrop { align-items: center; justify-content: center; padding: 16px; z-index: 300; }
 
     .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: min(300px, 85vw);
-      height: 100%;
-      background: var(--cream);
-      border-left: 1px solid var(--border);
-      box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
-      z-index: 201;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
+      position: fixed; top: 0; right: 0; width: min(300px, 85vw); height: 100%;
+      background: var(--cream); border-left: 1px solid var(--border);
+      z-index: 201; transform: translateX(100%); transition: transform 0.25s ease;
+      padding: 18px; display: flex; flex-direction: column; gap: 10px;
     }
-
     .drawer.open { transform: translateX(0); }
 
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 6px;
+    .modal {
+      background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 500px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 20px;
     }
 
     .menu-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--latte);
-      border: 1px solid var(--border);
-      color: var(--espresso);
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: inherit;
+      width: 100%; text-align: left; background: var(--latte); border: 1px solid var(--border);
+      color: var(--espresso); padding: 11px 13px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
-
-    .menu-btn:hover { background: var(--latte-dark); }
-    .menu-btn.danger {
-      background: #FDECEA;
-      border-color: #F5C2BC;
-      color: #9E2A2B;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(47, 31, 27, 0.55);
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 520px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      padding: 22px 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-    }
+    .menu-btn.danger { background: #FDECEA; border-color: #F5C2BC; color: #9E2A2B; }
 
     .rule-step {
-      background: var(--latte);
-      border-left: 4px solid var(--sage);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      line-height: 1.55;
+      background: var(--latte); border-left: 4px solid var(--sage);
+      padding: 9px 11px; border-radius: 8px; margin-bottom: 8px; font-size: 0.88rem; line-height: 1.5;
     }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--espresso);
-      color: var(--cream);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      z-index: 400;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--espresso); color: var(--cream); padding: 9px 16px;
+      border-radius: 999px; font-size: 0.86rem; font-weight: 700; z-index: 400;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s;
     }
-
     .toast.show { opacity: 1; }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 16px 0;
-    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">☕ 注文の多すぎるゲーム</div>
     <div class="header-actions">
-      <button class="icon-btn" id="btnHeaderRefresh" title="ホームに戻らず更新" style="display:none;">🔄 更新</button>
-      <button class="icon-btn" id="btnOpenMenu" aria-label="メニュー">≡</button>
+      <button class="icon-btn" id="btnHeaderRefresh" style="display:none;">🔄 更新</button>
+      <button class="icon-btn" id="btnOpenMenu">≡</button>
     </div>
   </header>
 
   <main>
-    <!-- 1. サインイン / ホーム画面 -->
+    <!-- ホーム / サインイン画面 -->
     <section id="screenHome" class="screen active">
       <div class="card-chalk">
-        <div style="font-size:0.78rem; letter-spacing:0.15em; color:#C89B3C; margin-bottom:4px;">CAFE TABLETOP ONLINE</div>
+        <div style="font-size:0.75rem; letter-spacing:0.16em; color:#C89B3C; margin-bottom:4px;">ORDER OVERLOAD: CAFE</div>
         <h1 class="title-serif" style="font-size:1.45rem; margin-bottom:6px;">注文の多すぎるゲーム</h1>
-        <p style="margin:0; font-size:0.86rem; color:#DFD3C3; line-height:1.5;">
-          似た名前の注文を口頭で宣言して重ねていく記憶＆パーティーゲーム。全11デッキ・各84枚収録。
+        <p style="margin:0; font-size:0.85rem; color:#DFD3C3; line-height:1.5;">
+          LEVEL 1〜7 の注文を覚えてクリアを目指す協力記憶パーティーゲーム（スペシャルアビリティ対応）。
         </p>
       </div>
 
-      <!-- 復帰カード（前回の部屋がある場合のみ表示） -->
-      <div class="card" id="rejoinCard" style="display:none; border-color: var(--sage); background: #F4F8F5;">
-        <h3 style="margin-bottom:6px; color: var(--sage-dark);">☕ 前回の卓に戻る</h3>
-        <p class="subtitle" style="margin-bottom:12px;">
+      <div class="card" id="rejoinCard" style="display:none; border-color:var(--sage); background:#F4F8F5;">
+        <h3 style="margin-bottom:6px; color:var(--sage-dark);">☕ 前回の卓に戻る</h3>
+        <p class="subtitle" style="margin-bottom:10px;">
           部屋コード: <strong id="rejoinRoomId">----</strong>（<span id="rejoinRole">プレイヤー</span>）
         </p>
         <div class="btn-row">
           <button class="btn btn-sage" id="btnRejoinRoom">そのまま再入室</button>
-          <button class="btn btn-outline" id="btnClearSaved">卓の記憶を消す</button>
+          <button class="btn btn-outline" id="btnClearSaved">記憶を消す</button>
         </div>
       </div>
 
-      <!-- 参加者として入室 -->
       <div class="card">
         <h2>参加する（プレイヤー）</h2>
         <label for="inputPlayerName">ニックネーム</label>
         <input type="text" id="inputPlayerName" placeholder="例：やまだ" maxlength="16" />
-
         <label for="inputJoinRoomId">部屋コード</label>
-        <input type="text" id="inputJoinRoomId" placeholder="例：CAFE42（URLから来た場合は自動入力）" maxlength="10" style="text-transform:uppercase;" />
-
+        <input type="text" id="inputJoinRoomId" placeholder="例：CAFE42" maxlength="10" style="text-transform:uppercase;" />
         <button class="btn btn-primary" id="btnJoinRoom">🪑 この部屋に参加する</button>
       </div>
 
-      <!-- マスター（添田）エリア -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h2 style="margin:0;">マスター専用（添田）</h2>
           <span class="badge badge-master">HOST</span>
         </div>
-        <p class="subtitle" style="margin-bottom:12px;">
-          部屋の作成や、離れた卓へのマスター権限での再入室を行います。
-        </p>
         <div class="btn-row">
           <button class="btn btn-terracotta" id="btnOpenMasterCreate">＋ 部屋を作成する</button>
           <button class="btn btn-outline" id="btnOpenMasterReenter">👑 マスターで入り直す</button>
@@ -618,87 +555,116 @@
       </div>
     </section>
 
-    <!-- 2. ロビー画面 -->
+    <!-- ロビー画面 -->
     <section id="screenLobby" class="screen">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span class="badge badge-room" id="lobbyRoomBadge">ROOM: ----</span>
-          <span class="badge" id="lobbyDeckBadge">デッキ: ----</span>
+          <span class="badge" id="lobbyDeckBadge">----</span>
         </div>
-        <h2 class="title-serif" style="margin-bottom:6px;">オーダー待機ロビー</h2>
-        <p class="subtitle" id="lobbyStatusText">全員が席についたら、マスターがゲームを開始します。</p>
-
-        <div class="btn-row" style="margin-bottom:16px;">
-          <button class="btn btn-sage" id="btnOpenInvitePage">📱 招待ページ（QR/URL）を開く</button>
+        <h2 class="title-serif">オーダー待機ロビー</h2>
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button class="btn btn-sage" id="btnOpenInvitePage">📱 招待ページ（QR/URL）</button>
           <button class="btn btn-outline" id="btnLobbyRefresh">🔄 更新</button>
         </div>
 
         <hr class="divider" />
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin:0;">席順・参加者（<span id="lobbyPlayerCount">0</span>人）</h3>
-          <button class="btn btn-outline btn-sm" id="btnShuffleSeats" style="display:none;">🎲 席順シャッフル</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3 style="margin:0;">参加者・席順（<span id="lobbyPlayerCount">0</span>人）</h3>
+          <button class="btn btn-outline btn-sm" id="btnShuffleSeats" style="display:none;">🎲 シャッフル</button>
         </div>
         <ul class="player-list" id="lobbyPlayerList"></ul>
 
         <div id="masterLobbyControls" style="display:none;">
-          <label for="selectLobbyDeck">デッキ変更</label>
+          <label for="selectLobbyDeck">収録デッキ選択</label>
           <select id="selectLobbyDeck"></select>
-          <button class="btn btn-primary" id="btnStartGame">☕ ゲームを開始する</button>
+          <button class="btn btn-primary" id="btnStartGame">☕ LEVEL 1 を開始する</button>
         </div>
       </div>
     </section>
 
-    <!-- 3. ゲーム画面 -->
+    <!-- ゲーム画面 -->
     <section id="screenGame" class="screen">
-      <div class="turn-banner" id="turnBanner">手番を確認中...</div>
+      <div class="level-strip" id="levelStrip"></div>
+      <div class="turn-banner" id="turnBanner">読み込み中...</div>
 
-      <div class="card" style="padding:14px 16px;">
-        <div class="scoreboard" id="scoreboard"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--text-muted);">
-          <span id="gameDeckName">デッキ: ----</span>
-          <span>山札残り: <strong id="deckCount">0</strong>枚</span>
+      <!-- プレイヤー生存・脱落（3Dフリップ）＆手札ミニカード -->
+      <div class="card" style="padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.82rem; flex-wrap:wrap; gap:6px;">
+          <strong id="gameGoalText">クリア条件: - 人</strong>
+          <span id="gameDeckName" class="badge">----</span>
         </div>
+        <div class="status-grid" id="statusGrid"></div>
       </div>
 
-      <div class="card">
-        <div class="field-stack">
-          <div class="field-label">
-            <span>場の注文履歴（<span id="fieldCount">0</span>品）</span>
-            <span id="lastPlayerLabel"></span>
+      <!-- フェーズ1: 記憶（読み上げ） -->
+      <div class="card" id="phaseMemorize" style="display:none;">
+        <div style="text-align:center; font-size:0.84rem; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
+          📝 注文読み上げフェーズ（<span id="memoProgress">0 / 0</span>）
+        </div>
+        <div class="order-sheet-wrap" id="memoSheetWrap">
+          <div class="order-sheet-text size-lg" id="memoWord">待機中...</div>
+          <div class="order-sheet-price" id="memoPrice"></div>
+        </div>
+        <div id="masterMemoControls" style="display:none; margin-top:10px;">
+          <button class="btn btn-teal" id="btnMemoNext">次の注文カードをめくる</button>
+        </div>
+        <p id="guestMemoHint" style="text-align:center; font-size:0.84rem; color:var(--text-muted); margin:8px 0 0;">
+          マスターが読み上げ終わると回答フェーズに移ります。
+        </p>
+      </div>
+
+      <!-- フェーズ2: 回答・注文 -->
+      <div class="card" id="phasePlay" style="display:none;">
+        <!-- 真ん中の共通札（対応したオーダー） -->
+        <div class="common-orders-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; font-weight:700; color:var(--espresso); gap:8px; flex-wrap:wrap;">
+            <span>📋 対応済のオーダー（共通札 / <span id="commonClearedCount">0</span>枚）</span>
+            <span class="common-total-badge">計 <span id="commonTotalPrice">¥0</span></span>
           </div>
-          <div class="played-chips" id="playedChips">
-            <span style="color:var(--text-muted); font-size:0.85rem;">まだ注文がありません</span>
+          <div class="common-orders-grid" id="commonOrdersGrid">
+            <div style="grid-column:1/-1; font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px 0;">
+              まだ対応済のオーダーはありません
+            </div>
           </div>
         </div>
 
-        <div class="btn-row" style="margin-bottom:14px;">
-          <button class="btn btn-terracotta btn-sm" id="btnCallMiss">⚠️ 言い間違い／ミス</button>
-          <button class="btn btn-outline btn-sm" id="btnNextRound" style="display:none;">🔄 場を流して次へ</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <h3 style="margin:0;">あなたの手札（クリア: <span id="myClearedText">0 / 0</span>枚）</h3>
+          <button class="btn btn-outline btn-sm" id="btnGameRefresh">🔄 同期</button>
         </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 8px;">
+          ※自分の注文カードがわかったら、手番に口頭で答えてから下をタップしてください。
+        </p>
+        <div class="hand-grid-sheets" id="myHandGrid"></div>
 
         <hr class="divider" />
 
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="margin:0;">あなたの手札（<span id="myHandCount">0</span>枚）</h3>
-          <button class="btn btn-outline btn-sm" id="btnGameRefresh">🔄 同期</button>
+        <div class="btn-row">
+          <button class="btn btn-terracotta" id="btnDeclareMiss">❌ ミス（このレベルは脱落）</button>
+          <button class="btn btn-gold" id="btnNextLevel" style="display:none;">NEXT → 次のレベルへ</button>
+          <button class="btn btn-outline" id="btnRetryLevel" style="display:none;">🔁 このレベルをやり直す</button>
         </div>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin:4px 0 0;">
-          手番が来たら、口頭で宣言しながらカードを1枚タップしてください。
-        </p>
-        <div class="hand-grid" id="myHandGrid"></div>
+      </div>
+
+      <!-- スペシャルアビリティ -->
+      <div class="card" style="padding:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.88rem;">✨ SPECIAL ABILITY（スペシャルカード）</strong>
+          <span style="font-size:0.74rem; color:var(--text-muted);">1回ずつ使用可</span>
+        </div>
+        <div class="special-bar" id="specialBar"></div>
       </div>
     </section>
   </main>
 
-  <!-- ハンバーガーメニュー（ドロワー） -->
+  <!-- ハンバーガーメニュー -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer">
-    <div class="drawer-header">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border);">
       <strong class="title-serif" style="font-size:1.1rem;">☕ Menu</strong>
       <button class="icon-btn" id="btnCloseMenu" style="color:var(--espresso); border-color:var(--border);">✕</button>
     </div>
-
     <button class="menu-btn" id="menuBtnRefresh">🔄 更新（ホームに戻らず同期）</button>
     <button class="menu-btn" id="menuBtnRules">📖 ルール説明</button>
     <button class="menu-btn" id="menuBtnInvite" style="display:none;">📱 招待ページ（QR/URL）</button>
@@ -706,22 +672,18 @@
     <hr class="divider" style="margin:6px 0;" />
     <button class="menu-btn" id="menuBtnGoHome">🏠 メニューに戻る（ホーム画面）</button>
     <button class="menu-btn danger" id="menuBtnLogout">🚪 ログアウト（卓を放棄）</button>
-
-    <div id="masterMenuSection" style="display:none; margin-top:auto; padding-top:12px; border-top:1px solid var(--border);">
-      <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">マスター操作</div>
+    <div id="masterMenuSection" style="display:none; margin-top:auto;">
       <button class="menu-btn danger" id="menuBtnBackToLobby">↩ ロビーに戻す</button>
     </div>
   </aside>
 
-  <!-- モーダル：マスター部屋作成 -->
+  <!-- モーダル：マスター部屋作成（デッキ選択肢なし） -->
   <div class="modal-backdrop" id="modalMasterCreate">
     <div class="modal">
       <h2 class="title-serif">👑 マスター部屋作成</h2>
-      <p class="subtitle">パスワード認証後にデッキを選んで新しい卓を作成します。</p>
+      <p class="subtitle">デッキ選択は部屋作成後のロビーで行います。</p>
       <label for="inputMasterPassCreate">マスターパスワード</label>
       <input type="password" id="inputMasterPassCreate" placeholder="パスワードを入力" />
-      <label for="selectCreateDeck">収録デッキ</label>
-      <select id="selectCreateDeck"></select>
       <label for="inputMasterNameCreate">マスター表示名</label>
       <input type="text" id="inputMasterNameCreate" value="添田" maxlength="16" />
       <div class="btn-row">
@@ -735,9 +697,8 @@
   <div class="modal-backdrop" id="modalMasterReenter">
     <div class="modal">
       <h2 class="title-serif">👑 マスターとして再入室</h2>
-      <p class="subtitle">部屋コードとマスターパスワードで、元の卓にマスター権限で復帰します。</p>
       <label for="inputReenterRoomId">部屋コード</label>
-      <input type="text" id="inputReenterRoomId" placeholder="例：CAFE42" maxlength="10" style="text-transform:uppercase;" />
+      <input type="text" id="inputReenterRoomId" maxlength="10" style="text-transform:uppercase;" />
       <label for="inputMasterPassReenter">マスターパスワード</label>
       <input type="password" id="inputMasterPassReenter" placeholder="パスワードを入力" />
       <div class="btn-row">
@@ -750,11 +711,12 @@
   <!-- モーダル：ルール説明 -->
   <div class="modal-backdrop" id="modalRules">
     <div class="modal">
-      <h2 class="title-serif">📖 注文の多すぎるゲーム ルール</h2>
-      <div class="rule-step"><strong>1. 準備</strong><br />選んだデッキ（84枚）をシャッフルし、全員に同じ枚数（例：5枚）ずつ手札を配ります。</div>
-      <div class="rule-step"><strong>2. 注文（手番）</strong><br />手番の人は、手札から1枚を選び、<strong>これまで場に出た注文を最初から順番にすべて口頭で言ってから</strong>、最後に自分のカードを宣言して場に出します。</div>
-      <div class="rule-step"><strong>3. 言い間違い／ミス</strong><br />順番を間違えたり、似た名前（例：「もも塩」と「ももタレ」）を噛んだりしたら「⚠️ 言い間違い／ミス」ボタンを押します。ペナルティとしてミス記録が増え、マスターの判断で場を流して次の人からリスタートします。</div>
-      <div class="rule-step"><strong>4. 勝利条件</strong><br />ミスせず先に手札を出し切った人、または最終的にミスが一番少ない人の勝ちです。</div>
+      <h2 class="title-serif">📖 ルール説明（LEVEL 1〜7）</h2>
+      <div class="rule-step"><strong>1. 注文を覚える</strong><br />マスターがレベルに応じた注文カードを1枚ずつめくって読み上げ、全員で覚えます。</div>
+      <div class="rule-step"><strong>2. 注文を当てる（1枚クリア・2枚クリア…）</strong><br />自分の手番で、誰かが持っている注文を宣言します。当ててもらった人はカードをタップして公開すると、真ん中の共通札（対応済オーダー）に並び、お会計合計に加算されます。</div>
+      <div class="rule-step"><strong>3. ミスしたら脱落（答えられなくなる）</strong><br />間違えた注文を言うと「❌ ミス」を押します。アイコンがクルッと裏返り、<strong>そのレベル中は手番がスキップされ回答できなくなります。</strong></div>
+      <div class="rule-step"><strong>4. レベルクリア＆NEXT</strong><br />必要人数がクリアすると <strong>NEXT</strong> ボタンが出現し、次のレベル（最大LEVEL 7）へ進みます。</div>
+      <div class="rule-step"><strong>5. SPECIAL ABILITY（スペシャルカード）</strong><br />ピンチのときに各1回ずつ使用できるお助けカードです。</div>
       <button class="btn btn-primary" onclick="closeModal('modalRules')" style="margin-top:8px;">閉じる</button>
     </div>
   </div>
@@ -763,9 +725,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================
     // ★ここを Firebase Console (quiz-c6e40) の実際の値に書き換える★
@@ -781,49 +741,63 @@
 
     const MASTER_PASSWORD = "soeta";
     const COLLECTION_NAME = "chumon_rooms";
-
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // 全11デッキ（すべて「注文の多すぎる〇〇」で統一・各28種×3枚＝84枚）
     const DECKS = {
-      "注文の多すぎる売店": [
-        "ホットドッグ","フランクフルト","アメリカンドッグ","フライドポテト","ハッシュポテト","からあげ棒","チキンナゲット","ソフトクリーム","フロート","かき氷","チュロス","ポップコーン塩","ポップコーンキャラメル","肉まん","あんまん","ピザまん","カレーまん","焼きそば","たこ焼き","お好み焼き","おにぎり鮭","おにぎり梅","おにぎりツナ","ペットボトル緑茶","ペットボトル烏龍茶","スポーツドリンク","炭酸水","缶コーヒー"
-      ],
-      "注文の多すぎる家電量販店": [
-        "ドライヤー","ナノケア","ヘアアイロン","カールアイロン","ストレートアイロン","電動歯ブラシ","替えブラシ","シェーバー","ボディトリマー","炊飯器","圧力鍋","トースター","オーブンレンジ","電子レンジ","ケトル","コーヒーメーカー","空気清浄機","加湿器","除湿機","サーキュレーター","扇風機","掃除機","スティック掃除機","ロボット掃除機","イヤホン","ワイヤレスイヤホン","ヘッドホン","モバイルバッテリー"
-      ],
-      "注文の多すぎるボドゲ店": [
-        "カタン","カルカソンヌ","ドミニオン","パンデミック","宝石の煌めき","アズール","ウイングスパン","テラフォーミングマーズ","アークノヴァ","コンコルディア","ヒート","ニュクレウム","ダーウィンズジャーニー","バラージ","ヘゲモニー","エセ芸術家","ジャストワン","ワードウルフ","タイムボム","インサイダー","ito","スカル","ヒットスター","ニムト","ハゲタカのえじき","ゴキブリポーカー","コードネーム","ディクシット"
-      ],
-      "注文の多すぎる火星店": [
-        "ヘラス＆エリシウム","ユートピア＆キメリア","アマゾニス＆ヴァスティタス","プレリュード","プレリュード2","ヴィーナスネクスト","コロニーズ","動乱","軌道エレベーター","地球エレベーター","地球カタパルト","電磁カタパルト","宇宙ステーション","税関ステーション","地球オフィス","交易コロニー","宇宙港コロニー","研究コロニー","ガニメデコロニー","採掘コロニー","テラフォーミングガニメデ","反重力技術","研究に次ぐ研究","巨大氷小惑星","ダイモス落とし","ウイルスエンハンサ","ウイルス","タイタン浮遊発着場"
-      ],
-      "注文の多すぎる車屋": [
-        "N-BOX","N-WGN","N-ONE","N-VAN","C-HR","ZR-V","WR-V","CR-V","CX-3","CX-30","CX-5","CX-60","CX-80","RAV4","GR86","BRZ","プリウス","プリウスα","カローラ","カローラクロス","ヤリス","ヤリスクロス","ノア","ヴォクシー","ジムニー","ジムニーシエラ","ウェイク","スペーシア"
-      ],
-      "注文の多すぎる客": [
-        "並盛","大盛","特盛","つゆだく","氷なし","氷少なめ","氷多め","ワサビ抜き","ネギ抜き","マヨ抜き","ソース別添え","取り皿ください","ストローください","ガムシロください","責任者呼んでください","店長呼んでください","上の人呼んでください","前回はやってくれましたけど","いつもこれで通ってますけど","温め直してください","作り直してください","冷めてるんですけど","ぬるいんですけど","まだ来ないんですけど","さっき頼みましたけど","ネットに書きますよ","本部に電話しますよ","領収書手書きでください"
-      ],
-      "注文の多すぎるラーメン屋": [
-        "麺硬め","麺普通","麺やわめ","味濃いめ","味普通","味薄め","油多め","油普通","油少なめ","ニンニク","ニンニクマシ","ニンニクマシマシ","ヤサイ","ヤサイマシ","アブラ","アブラマシ","カラメ","全マシ","味玉","半熟味玉","のり増し","ほうれん草","チャーシュー","チャーシュー増し","替え玉","半ライス","ライス","大盛りライス"
-      ],
-      "注文の多すぎる居酒屋": [
-        "とりあえず生","とりあえずウーロン","レモンサワー","濃いめレモンサワー","ハイボール","メガハイボール","烏龍ハイ","緑茶ハイ","お冷ください","もも塩","ももタレ","皮塩","皮タレ","ぼんじり塩","ぼんじりタレ","ねぎま塩","ねぎまタレ","つくね塩","つくねタレ","レバー塩","レバータレ","枝豆","冷奴","たこわさ","チャンジャ","なんこつ唐揚げ","若鶏の唐揚げ","フライドポテト"
-      ],
-      "注文の多すぎる登山店": [
-        "ベースレイヤー","ミッドレイヤー","アウターシェル","ハードシェル","ソフトシェル","レインウェア","レインパンツ","ゲイター","スパッツ","カラビナ","クイックドロー","スリング","ハーネス","チョークバッグ","チョークボール","ボルダリングマット","クライミングシューズ","クッカー","コッヘル","メスティン","シングルバーナー","アルコールストーブ","OD缶","CB缶","シュラフ","シュラフカバー","インナーシーツ","トレッキングポール"
-      ],
-      "注文の多すぎる薬局": [
-        "ロキソニンS","ロキソニンSプラス","ロキソニンSプレミアム","ロキソニンSクイック","バファリンA","バファリンルナ","バファリンプレミアム","イブA","イブクイック","イブスリーショット","アレジオン","アレジオン20","アレグラFX","アレグラFXジュニア","クラリチンEX","ストナリニ","ビタミンC","ビタミンB","マルチビタミン","キャベジン","太田胃散","ガスター10","正露丸","正露丸糖衣A","パブロンゴールドA","パブロンエースPro","ルルアタックEX","ベンザブロック"
-      ],
-      "注文の多すぎるコンビニ": [
-        "ななチキ","ファミチキ","Lチキ","からあげクンレギュラー","からあげクンレッド","からあげクンチーズ","クランキーチキン","アメリカンドッグ","フランクフルト","ジャンボフランク","ホットコーヒーR","ホットコーヒーL","アイスコーヒーR","アイスコーヒーL","カフェラテR","カフェラテL","アイスカフェラテR","アイスカフェラテL","レジ袋ください","袋いりません","お箸ください","スプーンください","フォークください","おしぼりください","温めてください","そのままください","ファミペイ払いで","楽天ポイントつけます"
-      ]
+      "注文の多すぎる売店": ["ホットドッグ","フランクフルト","アメリカンドッグ","フライドポテト","ハッシュポテト","からあげ棒","チキンナゲット","ソフトクリーム","フロート","かき氷","チュロス","ポップコーン塩","ポップコーンキャラメル","肉まん","あんまん","ピザまん","カレーまん","焼きそば","たこ焼き","お好み焼き","おにぎり鮭","おにぎり梅","おにぎりツナ","ペットボトル緑茶","ペットボトル烏龍茶","スポーツドリンク","炭酸水","缶コーヒー"],
+      "注文の多すぎる家電量販店": ["ドライヤー","ナノケア","ヘアアイロン","カールアイロン","ストレートアイロン","電動歯ブラシ","替えブラシ","シェーバー","ボディトリマー","炊飯器","圧力鍋","トースター","オーブンレンジ","電子レンジ","ケトル","コーヒーメーカー","空気清浄機","加湿器","除湿機","サーキュレーター","扇風機","掃除機","スティック掃除機","ロボット掃除機","イヤホン","ワイヤレスイヤホン","ヘッドホン","モバイルバッテリー"],
+      "注文の多すぎるボドゲ店": ["カタン","カルカソンヌ","ドミニオン","パンデミック","宝石の煌めき","アズール","ウイングスパン","テラフォーミングマーズ","アークノヴァ","コンコルディア","ヒート","ニュクレウム","ダーウィンズジャーニー","バラージ","ヘゲモニー","エセ芸術家","ジャストワン","ワードウルフ","タイムボム","インサイダー","ito","スカル","ヒットスター","ニムト","ハゲタカのえじき","ゴキブリポーカー","コードネーム","ディクシット"],
+      "注文の多すぎる火星店": ["ヘラス＆エリシウム","ユートピア＆キメリア","アマゾニス＆ヴァスティタス","プレリュード","プレリュード2","ヴィーナスネクスト","コロニーズ","動乱","軌道エレベーター","地球エレベーター","地球カタパルト","電磁カタパルト","宇宙ステーション","税関ステーション","地球オフィス","交易コロニー","宇宙港コロニー","研究コロニー","ガニメデコロニー","採掘コロニー","テラフォーミングガニメデ","反重力技術","研究に次ぐ研究","巨大氷小惑星","ダイモス落とし","ウイルスエンハンサ","ウイルス","タイタン浮遊発着場"],
+      "注文の多すぎる車屋": ["N-BOX","N-WGN","N-ONE","N-VAN","C-HR","ZR-V","WR-V","CR-V","CX-3","CX-30","CX-5","CX-60","CX-80","RAV4","GR86","BRZ","プリウス","プリウスα","カローラ","カローラクロス","ヤリス","ヤリスクロス","ノア","ヴォクシー","ジムニー","ジムニーシエラ","ウェイク","スペーシア"],
+      "注文の多すぎる客": ["並盛","大盛","特盛","つゆだく","氷なし","氷少なめ","氷多め","ワサビ抜き","ネギ抜き","マヨ抜き","ソース別添え","取り皿ください","ストローください","ガムシロください","責任者呼んでください","店長呼んでください","上の人呼んでください","前回はやってくれましたけど","いつもこれで通ってますけど","温め直してください","作り直してください","冷めてるんですけど","ぬるいんですけど","まだ来ないんですけど","さっき頼みましたけど","ネットに書きますよ","本部に電話しますよ","領収書手書きでください"],
+      "注文の多すぎるラーメン屋": ["麺硬め","麺普通","麺やわめ","味濃いめ","味普通","味薄め","油多め","油普通","油少なめ","ニンニク","ニンニクマシ","ニンニクマシマシ","ヤサイ","ヤサイマシ","アブラ","アブラマシ","カラメ","全マシ","味玉","半熟味玉","のり増し","ほうれん草","チャーシュー","チャーシュー増し","替え玉","半ライス","ライス","大盛りライス"],
+      "注文の多すぎる居酒屋": ["とりあえず生","とりあえずウーロン","レモンサワー","濃いめレモンサワー","ハイボール","メガハイボール","烏龍ハイ","緑茶ハイ","お冷ください","もも塩","ももタレ","皮塩","皮タレ","ぼんじり塩","ぼんじりタレ","ねぎま塩","ねぎまタレ","つくね塩","つくねタレ","レバー塩","レバータレ","枝豆","冷奴","たこわさ","チャンジャ","なんこつ唐揚げ","若鶏の唐揚げ","フライドポテト"],
+      "注文の多すぎる登山店": ["ベースレイヤー","ミッドレイヤー","アウターシェル","ハードシェル","ソフトシェル","レインウェア","レインパンツ","ゲイター","スパッツ","カラビナ","クイックドロー","スリング","ハーネス","チョークバッグ","チョークボール","ボルダリングマット","クライミングシューズ","クッカー","コッヘル","メスティン","シングルバーナー","アルコールストーブ","OD缶","CB缶","シュラフ","シュラフカバー","インナーシーツ","トレッキングポール"],
+      "注文の多すぎる薬局": ["ロキソニンS","ロキソニンSプラス","ロキソニンSプレミアム","ロキソニンSクイック","バファリンA","バファリンルナ","バファリンプレミアム","イブA","イブクイック","イブスリーショット","アレジオン","アレジオン20","アレグラFX","アレグラFXジュニア","クラリチンEX","ストナリニ","ビタミンC","ビタミンB","マルチビタミン","キャベジン","太田胃散","ガスター10","正露丸","正露丸糖衣A","パブロンゴールドA","パブロンエースPro","ルルアタックEX","ベンザブロック"],
+      "注文の多すぎるコンビニ": ["ななチキ","ファミチキ","Lチキ","からあげクンレギュラー","からあげクンレッド","からあげクンチーズ","クランキーチキン","アメリカンドッグ","フランクフルト","ジャンボフランク","ホットコーヒーR","ホットコーヒーL","アイスコーヒーR","アイスコーヒーL","カフェラテR","カフェラテL","アイスカフェラテR","アイスカフェラテL","レジ袋ください","袋いりません","お箸ください","スプーンください","フォークください","おしぼりください","温めてください","そのままください","ファミペイ払いで","楽天ポイントつけます"]
     };
 
-    // セッション管理
-    const STORAGE_KEY = "chumon_online_session_v1";
+    // 火星デッキ専用の個別フレーバー価格（億・兆スケール）
+    const MARS_PRICES = {
+      "ヘラス＆エリシウム": 120000000000000,
+      "ユートピア＆キメリア": 98000000000000,
+      "アマゾニス＆ヴァスティタス": 150000000000000,
+      "プレリュード": 12000000000000,
+      "プレリュード2": 18000000000000,
+      "ヴィーナスネクスト": 250000000000000,
+      "コロニーズ": 85000000000000,
+      "動乱": 30000000000000,
+      "軌道エレベーター": 27000000000000,
+      "地球エレベーター": 43000000000000,
+      "地球カタパルト": 23000000000000,
+      "電磁カタパルト": 17000000000000,
+      "宇宙ステーション": 10000000000000,
+      "税関ステーション": 3000000000000,
+      "地球オフィス": 100000000000,
+      "交易コロニー": 19000000000000,
+      "宇宙港コロニー": 27000000000000,
+      "研究コロニー": 20000000000000,
+      "ガニメデコロニー": 20000000000000,
+      "採掘コロニー": 20000000000000,
+      "テラフォーミングガニメデ": 33000000000000,
+      "反重力技術": 14000000000000,
+      "研究に次ぐ研究": 800000000000,
+      "巨大氷小惑星": 36000000000000,
+      "ダイモス落とし": 31000000000000,
+      "ウイルスエンハンサ": 900000000000,
+      "ウイルス": 100000000000,
+      "タイタン浮遊発着場": 18000000000000
+    };
+
+    const SPECIAL_ABILITIES = [
+      { id: "hint_head", name: "最初の1文字ヒント", desc: "誰かの手札1枚の頭文字を聞く" },
+      { id: "peek_one", name: "もう一回見る", desc: "読み上げ済み注文を1枚だけ再確認" },
+      { id: "revive", name: "スタッフ復帰", desc: "脱落した1人をこのレベルに復活" },
+      { id: "skip_pass", name: "パス（注文保留）", desc: "自分の手番をノーミスで次に回す" }
+    ];
+
+    const STORAGE_KEY = "chumon_online_session_v3";
     let session = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
       playerId: "p_" + Math.random().toString(36).slice(2, 10),
       playerName: "",
@@ -832,23 +806,12 @@
     };
 
     let currentRoomData = null;
-    const prevMisses = {};
-    let prevMissesInitialized = false;
     let unsubscribeRoom = null;
-
     const $ = (id) => document.getElementById(id);
 
-    function saveSession() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    }
-
+    function saveSession() { localStorage.setItem(STORAGE_KEY, JSON.stringify(session)); }
     function clearSession() {
-      session = {
-        playerId: "p_" + Math.random().toString(36).slice(2, 10),
-        playerName: "",
-        roomId: "",
-        isMaster: false
-      };
+      session = { playerId: "p_" + Math.random().toString(36).slice(2, 10), playerName: "", roomId: "", isMaster: false };
       localStorage.removeItem(STORAGE_KEY);
       if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
       currentRoomData = null;
@@ -856,83 +819,189 @@
       url.searchParams.delete("room");
       history.replaceState(null, "", url.pathname + url.search);
     }
-
     function setRoomUrl(roomId) {
       const url = new URL(location.href);
-      if (roomId) url.searchParams.set("room", roomId);
-      else url.searchParams.delete("room");
+      if (roomId) url.searchParams.set("room", roomId); else url.searchParams.delete("room");
       history.replaceState(null, "", url.pathname + url.search);
     }
-
     function showToast(msg) {
-      const t = $("toast");
-      t.textContent = msg;
-      t.classList.add("show");
+      const t = $("toast"); t.textContent = msg; t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2400);
     }
-
-    function showScreen(screenId) {
+    function showScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      $(screenId).classList.add("active");
-
-      const inRoom = screenId === "screenLobby" || screenId === "screenGame";
+      $(id).classList.add("active");
+      const inRoom = id === "screenLobby" || id === "screenGame";
       $("btnHeaderRefresh").style.display = inRoom ? "inline-flex" : "none";
       $("menuBtnInvite").style.display = inRoom ? "flex" : "none";
       $("masterMenuSection").style.display = (inRoom && session.isMaster) ? "block" : "none";
     }
-
     window.closeModal = (id) => $(id).classList.remove("open");
     function openModal(id) { $(id).classList.add("open"); }
-
     function toggleDrawer(open) {
       $("drawer").classList.toggle("open", open);
       $("drawerBackdrop").classList.toggle("open", open);
     }
-
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
     function generateRoomId() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let id = "";
-      for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
-      return id;
+      return Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
     }
-
-    function buildShuffledDeck(deckName) {
-      const base = DECKS[deckName] || DECKS["注文の多すぎる客"];
-      const cards = [];
-      base.forEach(name => {
-        for (let i = 0; i < 3; i++) cards.push(name);
-      });
-      for (let i = cards.length - 1; i > 0; i--) {
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [cards[i], cards[j]] = [cards[j], cards[i]];
+        [a[i], a[j]] = [a[j], a[i]];
       }
-      return cards;
+      return a;
     }
 
-    // デッキ選択肢をセット
+    function formatOrderText(name) {
+      const len = name.length;
+      let sizeClass = "size-lg";
+      let html = escapeHtml(name);
+      if (len >= 12) {
+        sizeClass = "size-xs";
+        const mid = Math.ceil(len / 2);
+        html = escapeHtml(name.slice(0, mid)) + "<br>" + escapeHtml(name.slice(mid));
+      } else if (len >= 9) {
+        sizeClass = "size-sm";
+        const mid = Math.ceil(len / 2);
+        html = escapeHtml(name.slice(0, mid)) + "<br>" + escapeHtml(name.slice(mid));
+      } else if (len >= 6) {
+        sizeClass = "size-md";
+        const mid = Math.ceil(len / 2);
+        html = escapeHtml(name.slice(0, mid)) + "<br>" + escapeHtml(name.slice(mid));
+      }
+      return { sizeClass, html };
+    }
+
+    function getOrderPrice(deckName, itemName) {
+      if (deckName === "注文の多すぎる火星店") {
+        return MARS_PRICES[itemName] ?? 1000000000000;
+      }
+      let hash = 0;
+      for (let i = 0; i < itemName.length; i++) {
+        hash = (hash * 31 + itemName.charCodeAt(i)) % 100000;
+      }
+      if (deckName === "注文の多すぎる客") {
+        if (
+          itemName.includes("責任者") || itemName.includes("店長") ||
+          itemName.includes("上の人") || itemName.includes("ネット") ||
+          itemName.includes("本部") || itemName.includes("領収書") ||
+          itemName.includes("前回") || itemName.includes("いつも") ||
+          itemName.includes("温め") || itemName.includes("作り直し") ||
+          itemName.includes("冷めて") || itemName.includes("ぬるい") ||
+          itemName.includes("まだ") || itemName.includes("さっき")
+        ) return 0;
+        return ((hash % 4) + 1) * 50;
+      }
+      if (deckName === "注文の多すぎる車屋") return (150 + (hash % 38) * 10) * 10000;
+      if (deckName === "注文の多すぎる家電量販店") return (3 + (hash % 35)) * 1000 - 20;
+      if (deckName === "注文の多すぎるボドゲ店") return (18 + (hash % 70)) * 100;
+      if (deckName === "注文の多すぎる登山店") return (15 + (hash % 180)) * 100;
+      if (deckName === "注文の多すぎる薬局") return (6 + (hash % 24)) * 100;
+      return (15 + (hash % 65)) * 10;
+    }
+
+    function formatYen(amount) {
+      const n = Math.floor(Number(amount) || 0);
+      if (n >= 10000000000000000) {
+        const kei = Math.floor(n / 10000000000000000);
+        const cho = Math.floor((n % 10000000000000000) / 1000000000000);
+        return cho > 0 ? `${kei}京${cho.toLocaleString("ja-JP")}兆円` : `${kei}京円`;
+      }
+      if (n >= 1000000000000) {
+        const cho = Math.floor(n / 1000000000000);
+        const oku = Math.floor((n % 1000000000000) / 100000000);
+        return oku > 0 ? `${cho}兆${oku.toLocaleString("ja-JP")}億円` : `${cho}兆円`;
+      }
+      if (n >= 100000000) {
+        const oku = Math.floor(n / 100000000);
+        const man = Math.floor((n % 100000000) / 10000);
+        return man > 0 ? `${oku.toLocaleString("ja-JP")}億${man.toLocaleString("ja-JP")}万円` : `${oku.toLocaleString("ja-JP")}億円`;
+      }
+      if (n >= 1000000) {
+        const man = Math.floor(n / 10000);
+        return `${man.toLocaleString("ja-JP")}万円`;
+      }
+      return "¥" + n.toLocaleString("ja-JP");
+    }
+
+    function getRequiredClears(playerCount, level) {
+      if (playerCount <= 2) return 1;
+      if (level <= 2) return Math.max(1, playerCount - 2);
+      return Math.max(1, playerCount - 1);
+    }
+
+    function getCardsPerPlayer(level) {
+      if (level <= 2) return 1;
+      if (level <= 4) return 2;
+      if (level <= 6) return 3;
+      return 4;
+    }
+
+    function buildLevelState(room, level) {
+      const base = DECKS[room.deckName] || DECKS["注文の多すぎる客"];
+      const cardsPerPlayer = getCardsPerPlayer(level);
+      const totalCards = room.players.length * cardsPerPlayer;
+      const pool = [];
+      while (pool.length < totalCards) pool.push(...shuffle(base));
+      const chosen = pool.slice(0, totalCards);
+      const hands = {};
+      const cleared = {};
+      const eliminated = {};
+      room.players.forEach((p, idx) => {
+        const slice = chosen.slice(idx * cardsPerPlayer, (idx + 1) * cardsPerPlayer);
+        hands[p.id] = slice.map(name => ({ name, revealed: false }));
+        cleared[p.id] = false;
+        eliminated[p.id] = false;
+      });
+
+      // 注文読み上げ係をランダムで1人選出
+      const reader = room.players[Math.floor(Math.random() * room.players.length)] || { id: "", name: "" };
+
+      return {
+        status: "memorize",
+        level,
+        cardsPerPlayer,
+        memorizeDeck: shuffle(chosen),
+        memorizeIndex: 0,
+        readerId: reader.id,
+        readerName: reader.name,
+        hands,
+        cleared,
+        eliminated,
+        turnIndex: 0,
+        levelResult: ""
+      };
+    }
+
+    function findNextActiveTurn(players, eliminated, cleared, startIdx) {
+      for (let step = 1; step <= players.length; step++) {
+        const idx = (startIdx + step) % players.length;
+        const p = players[idx];
+        if (!eliminated[p.id] && !cleared[p.id]) return idx;
+      }
+      return startIdx;
+    }
+
     function populateDeckSelects() {
-      const names = Object.keys(DECKS);
-      ["selectCreateDeck", "selectLobbyDeck"].forEach(id => {
-        const sel = $(id);
-        sel.innerHTML = "";
-        names.forEach(name => {
-          const opt = document.createElement("option");
-          opt.value = name;
-          opt.textContent = name;
-          sel.appendChild(opt);
-        });
+      const sel = $("selectLobbyDeck");
+      sel.innerHTML = "";
+      Object.keys(DECKS).forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name; opt.textContent = name;
+        sel.appendChild(opt);
       });
     }
 
-    // Firestore 購読
     function subscribeToRoom(roomId) {
       if (unsubscribeRoom) unsubscribeRoom();
-      const ref = doc(db, COLLECTION_NAME, roomId);
-      unsubscribeRoom = onSnapshot(ref, (snap) => {
-        if (!snap.exists()) {
-          showToast("部屋が見つかりません");
-          return;
-        }
+      unsubscribeRoom = onSnapshot(doc(db, COLLECTION_NAME, roomId), (snap) => {
+        if (!snap.exists()) { showToast("部屋が見つかりません"); return; }
         currentRoomData = snap.data();
         renderRoom();
       }, (err) => {
@@ -941,25 +1010,13 @@
       });
     }
 
-    // ホームに戻らない強制更新（同期）
     async function refreshRoomStayHere() {
-      if (!session.roomId) {
-        showToast("入室中の部屋がありません");
-        return;
-      }
-      try {
-        const ref = doc(db, COLLECTION_NAME, session.roomId);
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          currentRoomData = snap.data();
-          renderRoom();
-          showToast("最新状態に更新しました");
-        } else {
-          showToast("部屋が存在しません");
-        }
-      } catch (e) {
-        console.error(e);
-        showToast("更新失敗: " + e.message);
+      if (!session.roomId) { showToast("入室中の部屋がありません"); return; }
+      const snap = await getDoc(doc(db, COLLECTION_NAME, session.roomId));
+      if (snap.exists()) {
+        currentRoomData = snap.data();
+        renderRoom();
+        showToast("最新状態に更新しました");
       }
     }
 
@@ -981,19 +1038,17 @@
         room.players.forEach((p, idx) => {
           const li = document.createElement("li");
           li.className = "player-item";
-          const isMe = p.id === session.playerId;
           li.innerHTML = `
-            <div class="player-info">
+            <div style="display:flex; align-items:center; gap:8px; font-weight:700;">
               <span class="seat-num">${idx + 1}</span>
-              <span>${escapeHtml(p.name)} ${isMe ? "（あなた）" : ""}</span>
+              <span>${escapeHtml(p.name)}${p.id === session.playerId ? "（あなた）" : ""}</span>
               ${p.isMaster ? '<span class="badge badge-master">マスター</span>' : ""}
             </div>
             ${session.isMaster ? `
               <div style="display:flex; gap:4px;">
                 <button class="btn btn-outline btn-sm" data-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
                 <button class="btn btn-outline btn-sm" data-move="down" data-idx="${idx}" ${idx === room.players.length - 1 ? "disabled" : ""}>↓</button>
-              </div>
-            ` : ""}
+              </div>` : ""}
           `;
           list.appendChild(li);
         });
@@ -1009,380 +1064,367 @@
             });
           });
         }
-      } else {
-        showScreen("screenGame");
-        const turnPlayer = room.players[room.turnIndex] || {};
-        const isMyTurn = turnPlayer.id === session.playerId;
+        return;
+      }
 
-        const banner = $("turnBanner");
-        banner.classList.toggle("is-my-turn", isMyTurn);
-        banner.textContent = isMyTurn
-          ? "☕ あなたの手番です！口頭で宣言してカードをタップ"
-          : `現在の手番: ${turnPlayer.name || "----"} さん`;
+      // Game screen
+      showScreen("screenGame");
+      const level = room.level || 1;
+      const reqClears = getRequiredClears(room.players.length, level);
+      const clearedCount = room.players.filter(p => room.cleared && room.cleared[p.id]).length;
+      const aliveCount = room.players.filter(p => !(room.eliminated && room.eliminated[p.id])).length;
 
-        $("gameDeckName").textContent = room.deckName;
-        $("deckCount").textContent = (room.deck || []).length;
-        $("fieldCount").textContent = (room.field || []).length;
-        $("lastPlayerLabel").textContent = room.lastPlayerName ? `直前: ${room.lastPlayerName}` : "";
+      const strip = $("levelStrip");
+      strip.innerHTML = "";
+      for (let lv = 1; lv <= 7; lv++) {
+        const div = document.createElement("div");
+        div.className = "level-tile" + (lv === level ? " current" : "") + (lv < level ? " cleared" : "");
+        div.innerHTML = `LV<span class="lv-num">${lv}</span>`;
+        strip.appendChild(div);
+      }
 
-        // スコアボード（ミープル店員 3Dフリップ付き）
-        const sb = $("scoreboard");
-        sb.innerHTML = "";
-        room.players.forEach((p, idx) => {
-          const handLen = (room.hands && room.hands[p.id]) ? room.hands[p.id].length : 0;
-          const miss = (room.misses && room.misses[p.id]) || 0;
+      $("gameGoalText").textContent = `クリア条件: ${reqClears}人（現在 ${clearedCount}人クリア / 生存 ${aliveCount}人）`;
+      $("gameDeckName").textContent = room.deckName;
+
+      // Status chips（DOM再利用して3Dフリップが綺麗に再生されるようにする）
+      const sg = $("statusGrid");
+      const existingIds = new Set(Array.from(sg.children).map(el => el.dataset.pid));
+      const playerIds = new Set(room.players.map(p => p.id));
+      if (existingIds.size !== playerIds.size || [...playerIds].some(id => !existingIds.has(id))) {
+        sg.innerHTML = "";
+        room.players.forEach(p => {
           const div = document.createElement("div");
-          div.className = "score-pill" + (idx === room.turnIndex ? " active-turn" : "");
+          div.className = "status-chip";
+          div.dataset.pid = p.id;
           div.innerHTML = `
-            <div class="meeple-flip"><div class="meeple-flip-inner">
-              <div class="meeple-face meeple-front"><img src="icon_alive.png" alt="回答OK" /></div>
-              <div class="meeple-face meeple-back"><img src="icon_eliminated.png" alt="注文不可" /></div>
-            </div></div>
-            <div class="score-pill-info">
-              <span class="score-pill-name">${escapeHtml(p.name)}</span>
-              <span>手札${handLen} / ﾐｽ${miss}</span>
-            </div>`;
-          sb.appendChild(div);
-          if (miss > 0) {
-            const prev = prevMisses[p.id] || 0;
-            if (prev === 0 && prevMissesInitialized) {
-              // ミスした瞬間だけ表→裏のフリップを見せる
-              requestAnimationFrame(() => requestAnimationFrame(() => div.classList.add("eliminated")));
-            } else {
-              div.classList.add("eliminated");
-            }
-          }
-          prevMisses[p.id] = miss;
-        });
-        prevMissesInitialized = true;
-
-        // 場札
-        const chips = $("playedChips");
-        chips.innerHTML = "";
-        if (!room.field || room.field.length === 0) {
-          chips.innerHTML = '<span style="color:var(--text-muted); font-size:0.85rem;">まだ注文がありません</span>';
-        } else {
-          room.field.forEach((c, idx) => {
-            const span = document.createElement("span");
-            span.className = "chip" + (idx === room.field.length - 1 ? " latest" : "");
-            span.textContent = `${idx + 1}. ${c}`;
-            chips.appendChild(span);
-          });
-        }
-
-        $("btnNextRound").style.display = session.isMaster ? "inline-flex" : "none";
-
-        // 自分の手札
-        const myHand = (room.hands && room.hands[session.playerId]) || [];
-        $("myHandCount").textContent = myHand.length;
-        const grid = $("myHandGrid");
-        grid.innerHTML = "";
-        myHand.forEach((cardName, idx) => {
-          const b = document.createElement("button");
-          b.className = "order-card" + (isMyTurn ? "" : " disabled");
-          b.textContent = cardName;
-          b.addEventListener("click", () => playCard(idx, cardName));
-          grid.appendChild(b);
+            <div class="meeple-flip">
+              <div class="meeple-flip-inner">
+                <div class="meeple-face meeple-front"><img src="icon_alive.png" alt="回答OK" /></div>
+                <div class="meeple-face meeple-back"><img src="icon_eliminated.png" alt="注文不可" /></div>
+              </div>
+            </div>
+            <div class="status-chip-info">
+              <div class="status-chip-name"></div>
+              <div class="status-chip-text" style="font-size:0.74rem;"></div>
+              <div class="mini-hand-row"></div>
+            </div>
+          `;
+          sg.appendChild(div);
         });
       }
-    }
+      room.players.forEach((p, idx) => {
+        const el = sg.querySelector(`[data-pid="${p.id}"]`);
+        if (!el) return;
+        const hand = (room.hands && room.hands[p.id]) || [];
+        const rev = hand.filter(c => c.revealed).length;
+        const remain = hand.length - rev;
+        const isElim = Boolean(room.eliminated && room.eliminated[p.id]);
+        const isClr = Boolean(room.cleared && room.cleared[p.id]);
 
-    async function playCard(cardIndex, cardName) {
-      const room = currentRoomData;
-      if (!room) return;
-      const myHand = [...(room.hands[session.playerId] || [])];
-      if (!myHand[cardIndex]) return;
+        el.classList.toggle("eliminated", isElim);
+        el.classList.toggle("active-turn", room.status === "playing" && idx === room.turnIndex && !room.levelResult);
 
-      myHand.splice(cardIndex, 1);
-      const newField = [...(room.field || []), cardName];
-      const nextTurn = (room.turnIndex + 1) % room.players.length;
-
-      const updatedHands = { ...room.hands, [session.playerId]: myHand };
-      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), {
-        hands: updatedHands,
-        field: newField,
-        lastPlayerName: session.playerName,
-        turnIndex: nextTurn
+        el.querySelector(".status-chip-name").textContent = p.name;
+        el.querySelector(".status-chip-text").textContent = isElim ? "注文不可（脱落）" : (isClr ? "クリア！" : `残り ${remain}枚`);
+        el.querySelector(".mini-hand-row").innerHTML =
+          hand.map(c => `<span class="mini-card-icon${c.revealed ? " done" : ""}"></span>`).join("") +
+          `<span style="font-size:0.68rem; margin-left:2px;">(${rev}/${hand.length})</span>`;
       });
-      showToast(`「${cardName}」を注文！`);
+
+      // Banner
+      const banner = $("turnBanner");
+      banner.className = "turn-banner";
+      if (room.status === "memorize") {
+        banner.textContent = `LEVEL ${level}（${room.cardsPerPlayer}枚ずつ）注文を読み上げて記憶中...`;
+      } else if (room.levelResult === "cleared") {
+        banner.classList.add("cleared");
+        banner.textContent = `🎉 LEVEL ${level} クリア！NEXTボタンで次へ`;
+      } else if (room.levelResult === "failed") {
+        banner.classList.add("failed");
+        banner.textContent = `😵 LEVEL ${level} 失敗…やり直してください`;
+      } else {
+        const turnP = room.players[room.turnIndex] || {};
+        const isMe = turnP.id === session.playerId;
+        const amElim = room.eliminated && room.eliminated[session.playerId];
+        if (amElim) {
+          banner.classList.add("failed");
+          banner.textContent = "😵 あなたはミスで脱落中です（このレベルは回答不可）";
+        } else if (isMe) {
+          banner.classList.add("my-turn");
+          banner.textContent = "☕ あなたの手番です！口頭で注文を答えてください";
+        } else {
+          banner.textContent = `手番: ${turnP.name || "----"} さん（当てられた人は手札をタップ）`;
+        }
+      }
+
+      $("phaseMemorize").style.display = room.status === "memorize" ? "block" : "none";
+      $("phasePlay").style.display = room.status === "playing" ? "block" : "none";
+
+      if (room.status === "memorize") {
+        const mDeck = room.memorizeDeck || [];
+        const mIdx = room.memorizeIndex || 0;
+        const currentWord = mDeck[mIdx] || "完了";
+        const f = formatOrderText(currentWord);
+        const priceStr = formatYen(getOrderPrice(room.deckName, currentWord));
+        const isReader = (room.readerId === session.playerId) || session.isMaster;
+
+        $("memoProgress").textContent = `${Math.min(mIdx + 1, mDeck.length)} / ${mDeck.length}`;
+        $("memoWord").className = "order-sheet-text " + f.sizeClass;
+        $("memoWord").innerHTML = f.html;
+        $("memoPrice").className = "order-sheet-price" + (priceStr.length >= 8 ? " price-sm" : "");
+        $("memoPrice").textContent = priceStr;
+
+        $("turnBanner").textContent = `🎤 読み上げ係：${room.readerName || "----"} さん（LEVEL ${level} / ${room.cardsPerPlayer}枚ずつ）`;
+        $("masterMemoControls").style.display = isReader ? "block" : "none";
+        $("guestMemoHint").style.display = isReader ? "none" : "block";
+        $("guestMemoHint").textContent = `${room.readerName || "読み上げ係"} さんが注文を読み上げています...`;
+        $("btnMemoNext").textContent = (mIdx + 1 >= mDeck.length) ? "全員で覚えた！回答フェーズを開始" : "次の注文カードをめくる";
+      }
+
+      if (room.status === "playing") {
+        const commonGrid = $("commonOrdersGrid");
+        commonGrid.innerHTML = "";
+        const clearedItems = [];
+        room.players.forEach(p => {
+          const hand = (room.hands && room.hands[p.id]) || [];
+          hand.forEach(c => { if (c.revealed) clearedItems.push({ name: c.name, owner: p.name }); });
+        });
+        $("commonClearedCount").textContent = clearedItems.length;
+
+        let totalPrice = 0;
+        if (clearedItems.length === 0) {
+          commonGrid.innerHTML = '<div style="grid-column:1/-1; font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px 0;">まだ対応済のオーダーはありません</div>';
+        } else {
+          clearedItems.forEach(item => {
+            const f = formatOrderText(item.name);
+            const pr = getOrderPrice(room.deckName, item.name);
+            totalPrice += pr;
+            const prStr = formatYen(pr);
+            const wrap = document.createElement("div");
+            wrap.className = "common-sheet-item";
+            wrap.innerHTML = `
+              <div class="order-sheet-wrap">
+                <div class="order-sheet-text ${f.sizeClass}">${f.html}</div>
+                <div class="order-sheet-price${prStr.length >= 8 ? " price-sm" : ""}">${prStr}</div>
+              </div>
+              <div class="common-sheet-owner">${escapeHtml(item.owner)}</div>
+            `;
+            commonGrid.appendChild(wrap);
+          });
+        }
+        $("commonTotalPrice").textContent = formatYen(totalPrice);
+
+        const myHand = (room.hands && room.hands[session.playerId]) || [];
+        const myRev = myHand.filter(c => c.revealed).length;
+        $("myClearedText").textContent = `${myRev} / ${myHand.length}`;
+
+        const amElim = room.eliminated && room.eliminated[session.playerId];
+        const grid = $("myHandGrid");
+        grid.innerHTML = "";
+        myHand.forEach((c, idx) => {
+          const f = formatOrderText(c.name);
+          const prStr = formatYen(getOrderPrice(room.deckName, c.name));
+          const btn = document.createElement("button");
+          btn.className = "hand-sheet-btn" + (c.revealed ? " revealed" : "") + (amElim || room.levelResult ? " disabled" : "");
+          btn.innerHTML = `
+            <div class="order-sheet-wrap">
+              <div class="order-sheet-text ${f.sizeClass}">${f.html}</div>
+              <div class="order-sheet-price${prStr.length >= 8 ? " price-sm" : ""}">${prStr}</div>
+            </div>
+          `;
+          btn.addEventListener("click", () => toggleCardClear(idx));
+          grid.appendChild(btn);
+        });
+
+        $("btnDeclareMiss").disabled = Boolean(amElim || room.levelResult);
+        $("btnNextLevel").style.display = (session.isMaster && room.levelResult === "cleared" && level < 7) ? "inline-flex" : "none";
+        $("btnRetryLevel").style.display = (session.isMaster && room.levelResult === "failed") ? "inline-flex" : "none";
+      }
+
+      const sb = $("specialBar");
+      sb.innerHTML = "";
+      const usedMap = room.usedSpecials || {};
+      SPECIAL_ABILITIES.forEach(sp => {
+        const isUsed = Boolean(usedMap[sp.id]);
+        const b = document.createElement("button");
+        b.className = "special-btn" + (isUsed ? " used" : "");
+        b.disabled = isUsed;
+        b.innerHTML = `<div>${sp.name}</div><div style="font-size:0.7rem; font-weight:400;">${sp.desc}</div>`;
+        b.addEventListener("click", async () => {
+          if (!confirm(`スペシャルカード「${sp.name}」を使用しますか？`)) return;
+          const updates = { usedSpecials: { ...usedMap, [sp.id]: true } };
+          if (sp.id === "revive") {
+            const elim = { ...(room.eliminated || {}) };
+            const target = room.players.find(p => elim[p.id]);
+            if (target) elim[target.id] = false;
+            updates.eliminated = elim;
+            updates.levelResult = "";
+          } else if (sp.id === "skip_pass") {
+            updates.turnIndex = findNextActiveTurn(room.players, room.eliminated || {}, room.cleared || {}, room.turnIndex);
+          }
+          await updateDoc(doc(db, COLLECTION_NAME, room.roomId), updates);
+          showToast(`✨「${sp.name}」を発動しました！`);
+        });
+        sb.appendChild(b);
+      });
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[s]));
+    async function toggleCardClear(cardIdx) {
+      const room = currentRoomData;
+      if (!room || room.eliminated?.[session.playerId] || room.levelResult) return;
+      const myHand = (room.hands[session.playerId] || []).map((c, i) => i === cardIdx ? { ...c, revealed: !c.revealed } : c);
+      const hands = { ...room.hands, [session.playerId]: myHand };
+      const cleared = { ...(room.cleared || {}) };
+      cleared[session.playerId] = myHand.every(c => c.revealed);
+      const reqClears = getRequiredClears(room.players.length, room.level || 1);
+      const clearedCount = room.players.filter(p => cleared[p.id]).length;
+      const levelResult = clearedCount >= reqClears ? "cleared" : "";
+      const turnIndex = findNextActiveTurn(room.players, room.eliminated || {}, cleared, room.turnIndex);
+      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { hands, cleared, levelResult, turnIndex });
     }
 
-    // 招待ページ（子ページ invite.html）を開く
-    function openInvitePage() {
-      if (!session.roomId) return;
-      const inviteUrl = `invite.html?room=${encodeURIComponent(session.roomId)}`;
-      window.open(inviteUrl, "_blank");
-    }
+    $("btnDeclareMiss").addEventListener("click", async () => {
+      const room = currentRoomData;
+      if (!room || room.eliminated?.[session.playerId]) return;
+      if (!confirm("ミスとしてこのレベルから脱落（回答不可）しますか？")) return;
+      const eliminated = { ...(room.eliminated || {}), [session.playerId]: true };
+      const reqClears = getRequiredClears(room.players.length, room.level || 1);
+      const aliveCount = room.players.filter(p => !eliminated[p.id]).length;
+      const levelResult = aliveCount < reqClears ? "failed" : "";
+      const turnIndex = findNextActiveTurn(room.players, eliminated, room.cleared || {}, room.turnIndex);
+      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { eliminated, levelResult, turnIndex });
+      showToast("ミスによりこのレベルから脱落しました");
+    });
 
-    // イベントバインド
+    $("btnMemoNext").addEventListener("click", async () => {
+      const room = currentRoomData;
+      if (!room || (!session.isMaster && room.readerId !== session.playerId)) return;
+      const nextIdx = (room.memorizeIndex || 0) + 1;
+      if (nextIdx >= (room.memorizeDeck || []).length) {
+        await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { status: "playing" });
+      } else {
+        await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { memorizeIndex: nextIdx });
+      }
+    });
+
+    $("btnNextLevel").addEventListener("click", async () => {
+      const room = currentRoomData;
+      if (!session.isMaster || !room) return;
+      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), buildLevelState(room, Math.min(7, (room.level || 1) + 1)));
+    });
+
+    $("btnRetryLevel").addEventListener("click", async () => {
+      const room = currentRoomData;
+      if (!session.isMaster || !room) return;
+      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), buildLevelState(room, room.level || 1));
+    });
+
     $("btnOpenMenu").addEventListener("click", () => toggleDrawer(true));
     $("btnCloseMenu").addEventListener("click", () => toggleDrawer(false));
     $("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
-
     $("btnHeaderRefresh").addEventListener("click", refreshRoomStayHere);
     $("btnLobbyRefresh").addEventListener("click", refreshRoomStayHere);
     $("btnGameRefresh").addEventListener("click", refreshRoomStayHere);
+    $("menuBtnRefresh").addEventListener("click", () => { toggleDrawer(false); refreshRoomStayHere(); });
+    $("menuBtnRules").addEventListener("click", () => { toggleDrawer(false); openModal("modalRules"); });
+    $("menuBtnInvite").addEventListener("click", () => { toggleDrawer(false); window.open(`invite.html?room=${encodeURIComponent(session.roomId)}`, "_blank"); });
+    $("btnOpenInvitePage").addEventListener("click", () => window.open(`invite.html?room=${encodeURIComponent(session.roomId)}`, "_blank"));
 
-    $("menuBtnRefresh").addEventListener("click", () => {
-      toggleDrawer(false);
-      refreshRoomStayHere();
-    });
-
-    $("menuBtnRules").addEventListener("click", () => {
-      toggleDrawer(false);
-      openModal("modalRules");
-    });
-
-    $("menuBtnInvite").addEventListener("click", () => {
-      toggleDrawer(false);
-      openInvitePage();
-    });
-    $("btnOpenInvitePage").addEventListener("click", openInvitePage);
-
-    $("menuBtnMasterReenter").addEventListener("click", () => {
-      toggleDrawer(false);
-      $("inputReenterRoomId").value = session.roomId || "";
-      openModal("modalMasterReenter");
-    });
-    $("btnOpenMasterReenter").addEventListener("click", () => {
-      $("inputReenterRoomId").value = session.roomId || "";
-      openModal("modalMasterReenter");
-    });
-
-    // ホーム画面に戻る（卓は放棄せずメニューへ）
     $("menuBtnGoHome").addEventListener("click", () => {
       toggleDrawer(false);
       if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
       updateRejoinCard();
       showScreen("screenHome");
     });
-
-    // ログアウト（卓を放棄してサインイン画面へ）
     $("menuBtnLogout").addEventListener("click", () => {
       toggleDrawer(false);
-      if (!confirm("卓を放棄してログアウトしますか？（保存された部屋情報も消えます）")) return;
-      clearSession();
-      updateRejoinCard();
-      showScreen("screenHome");
-      showToast("ログアウトしました");
+      if (!confirm("卓を放棄してログアウトしますか？")) return;
+      clearSession(); updateRejoinCard(); showScreen("screenHome");
     });
+    $("btnClearSaved").addEventListener("click", () => { clearSession(); updateRejoinCard(); });
+    $("btnRejoinRoom").addEventListener("click", () => { setRoomUrl(session.roomId); subscribeToRoom(session.roomId); });
 
-    $("btnClearSaved").addEventListener("click", () => {
-      clearSession();
-      updateRejoinCard();
-    });
+    $("btnOpenMasterCreate").addEventListener("click", () => { $("inputMasterPassCreate").value = ""; openModal("modalMasterCreate"); });
+    $("btnOpenMasterReenter").addEventListener("click", () => { $("inputReenterRoomId").value = session.roomId || ""; openModal("modalMasterReenter"); });
+    $("menuBtnMasterReenter").addEventListener("click", () => { toggleDrawer(false); $("inputReenterRoomId").value = session.roomId || ""; openModal("modalMasterReenter"); });
 
-    $("btnRejoinRoom").addEventListener("click", () => {
-      if (!session.roomId) return;
-      setRoomUrl(session.roomId);
-      subscribeToRoom(session.roomId);
-    });
-
-    $("btnOpenMasterCreate").addEventListener("click", () => {
-      $("inputMasterPassCreate").value = "";
-      openModal("modalMasterCreate");
-    });
-
-    // 部屋作成（マスター）
     $("btnConfirmCreateRoom").addEventListener("click", async () => {
-      const pass = $("inputMasterPassCreate").value.trim();
-      if (pass !== MASTER_PASSWORD) {
-        alert("マスターパスワードが違います");
-        return;
-      }
-      const deckName = $("selectCreateDeck").value;
+      if ($("inputMasterPassCreate").value.trim() !== MASTER_PASSWORD) { alert("パスワードが違います"); return; }
       const masterName = $("inputMasterNameCreate").value.trim() || "添田";
       const roomId = generateRoomId();
-
-      session.playerName = masterName;
-      session.roomId = roomId;
-      session.isMaster = true;
-      saveSession();
-
-      const newRoom = {
+      session.playerName = masterName; session.roomId = roomId; session.isMaster = true; saveSession();
+      await setDoc(doc(db, COLLECTION_NAME, roomId), {
         roomId,
-        deckName,
+        deckName: "注文の多すぎる客",
         status: "lobby",
         createdAt: Date.now(),
         masterId: session.playerId,
         players: [{ id: session.playerId, name: masterName, isMaster: true }],
-        deck: [],
-        hands: {},
-        misses: {},
-        field: [],
-        turnIndex: 0,
-        lastPlayerName: ""
-      };
-
-      try {
-        await setDoc(doc(db, COLLECTION_NAME, roomId), newRoom);
-        closeModal("modalMasterCreate");
-        setRoomUrl(roomId);
-        subscribeToRoom(roomId);
-        showToast(`部屋 ${roomId} を作成しました！`);
-      } catch (e) {
-        console.error(e);
-        alert("部屋作成に失敗しました。\nFirebaseのルール設定を確認してください。\n" + e.message);
-      }
+        usedSpecials: {}
+      });
+      closeModal("modalMasterCreate");
+      setRoomUrl(roomId);
+      subscribeToRoom(roomId);
     });
 
-    // マスター再入室
     $("btnConfirmMasterReenter").addEventListener("click", async () => {
       const roomId = $("inputReenterRoomId").value.trim().toUpperCase();
-      const pass = $("inputMasterPassReenter").value.trim();
-      if (!roomId) { alert("部屋コードを入力してください"); return; }
-      if (pass !== MASTER_PASSWORD) { alert("マスターパスワードが違います"); return; }
-
-      try {
-        const ref = doc(db, COLLECTION_NAME, roomId);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          alert("その部屋コードは見つかりません");
-          return;
-        }
-        const data = snap.data();
-        session.roomId = roomId;
-        session.isMaster = true;
-        if (!session.playerName) session.playerName = "添田";
-
-        let players = [...(data.players || [])];
-        const existingMaster = players.find(p => p.isMaster);
-        if (existingMaster) {
-          session.playerId = existingMaster.id;
-          session.playerName = existingMaster.name;
-        } else {
-          players.unshift({ id: session.playerId, name: session.playerName, isMaster: true });
-          await updateDoc(ref, { players, masterId: session.playerId });
-        }
-
-        saveSession();
-        closeModal("modalMasterReenter");
-        setRoomUrl(roomId);
-        subscribeToRoom(roomId);
-        showToast("マスターとして再入室しました");
-      } catch (e) {
-        console.error(e);
-        alert("再入室エラー: " + e.message);
-      }
+      if (!roomId || $("inputMasterPassReenter").value.trim() !== MASTER_PASSWORD) { alert("入力を確認してください"); return; }
+      const snap = await getDoc(doc(db, COLLECTION_NAME, roomId));
+      if (!snap.exists()) { alert("部屋が見つかりません"); return; }
+      const data = snap.data();
+      const master = (data.players || []).find(p => p.isMaster);
+      if (master) { session.playerId = master.id; session.playerName = master.name; }
+      session.roomId = roomId; session.isMaster = true; saveSession();
+      closeModal("modalMasterReenter");
+      setRoomUrl(roomId);
+      subscribeToRoom(roomId);
     });
 
-    // プレイヤー参加
     $("btnJoinRoom").addEventListener("click", async () => {
       const name = $("inputPlayerName").value.trim();
       const roomId = $("inputJoinRoomId").value.trim().toUpperCase();
-      if (!name) { alert("ニックネームを入力してください"); return; }
-      if (!roomId) { alert("部屋コードを入力してください"); return; }
-
-      try {
-        const ref = doc(db, COLLECTION_NAME, roomId);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          alert("その部屋コードは存在しません");
-          return;
-        }
-        const data = snap.data();
-        session.playerName = name;
-        session.roomId = roomId;
-        session.isMaster = (data.masterId === session.playerId);
-        saveSession();
-
-        const players = [...(data.players || [])];
-        if (!players.some(p => p.id === session.playerId)) {
-          players.push({ id: session.playerId, name, isMaster: false });
-          await updateDoc(ref, { players });
-        }
-
-        setRoomUrl(roomId);
-        subscribeToRoom(roomId);
-        showToast("部屋に参加しました！");
-      } catch (e) {
-        console.error(e);
-        alert("参加エラー: " + e.message);
+      if (!name || !roomId) { alert("ニックネームと部屋コードを入力してください"); return; }
+      const ref = doc(db, COLLECTION_NAME, roomId);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) { alert("部屋が存在しません"); return; }
+      const data = snap.data();
+      session.playerName = name; session.roomId = roomId; session.isMaster = (data.masterId === session.playerId); saveSession();
+      const players = [...(data.players || [])];
+      if (!players.some(p => p.id === session.playerId)) {
+        players.push({ id: session.playerId, name, isMaster: false });
+        await updateDoc(ref, { players });
       }
+      setRoomUrl(roomId);
+      subscribeToRoom(roomId);
     });
 
-    // デッキ変更
     $("selectLobbyDeck").addEventListener("change", async (e) => {
-      if (!session.isMaster || !currentRoomData) return;
-      await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), {
-        deckName: e.target.value
-      });
-    });
-
-    // 席順シャッフル
-    $("btnShuffleSeats").addEventListener("click", async () => {
-      if (!session.isMaster || !currentRoomData) return;
-      const arr = [...currentRoomData.players];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
+      if (session.isMaster && currentRoomData) {
+        await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), { deckName: e.target.value });
       }
-      await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), { players: arr });
     });
 
-    // ゲーム開始
+    $("btnShuffleSeats").addEventListener("click", async () => {
+      if (session.isMaster && currentRoomData) {
+        await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), { players: shuffle(currentRoomData.players) });
+      }
+    });
+
     $("btnStartGame").addEventListener("click", async () => {
-      const room = currentRoomData;
-      if (!session.isMaster || !room) return;
-      const deck = buildShuffledDeck(room.deckName);
-      const hands = {};
-      const misses = {};
-      const perPlayer = room.players.length >= 6 ? 4 : 5;
-
-      room.players.forEach(p => {
-        hands[p.id] = deck.splice(0, perPlayer);
-        misses[p.id] = 0;
-      });
-
-      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), {
-        status: "playing",
-        deck,
-        hands,
-        misses,
-        field: [],
-        turnIndex: 0,
-        lastPlayerName: ""
-      });
+      if (session.isMaster && currentRoomData) {
+        await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), {
+          ...buildLevelState(currentRoomData, 1),
+          usedSpecials: {}
+        });
+      }
     });
 
-    // ミス判定
-    $("btnCallMiss").addEventListener("click", async () => {
-      const room = currentRoomData;
-      if (!room) return;
-      if (!confirm("言い間違い／ミスを記録しますか？")) return;
-      const misses = { ...(room.misses || {}) };
-      misses[session.playerId] = (misses[session.playerId] || 0) + 1;
-      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { misses });
-      showToast("ミスを1カウントしました");
-    });
-
-    // 場を流す（マスター）
-    $("btnNextRound").addEventListener("click", async () => {
-      const room = currentRoomData;
-      if (!session.isMaster || !room) return;
-      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), {
-        field: [],
-        lastPlayerName: ""
-      });
-      showToast("場を流しました");
-    });
-
-    // ロビーに戻す（マスター）
     $("menuBtnBackToLobby").addEventListener("click", async () => {
       toggleDrawer(false);
-      if (!session.isMaster || !currentRoomData) return;
-      if (!confirm("現在の試合を終了してロビーに戻りますか？")) return;
-      await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), {
-        status: "lobby",
-        field: [],
-        lastPlayerName: ""
-      });
+      if (session.isMaster && currentRoomData && confirm("ロビーに戻りますか？")) {
+        await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), { status: "lobby" });
+      }
     });
 
     function updateRejoinCard() {
@@ -1395,18 +1437,12 @@
       }
     }
 
-    // 初期化
     populateDeckSelects();
     if (session.playerName) $("inputPlayerName").value = session.playerName;
-
-    const params = new URLSearchParams(location.search);
-    const urlRoom = (params.get("room") || "").toUpperCase();
+    const urlRoom = (new URLSearchParams(location.search).get("room") || "").toUpperCase();
     if (urlRoom) {
       $("inputJoinRoomId").value = urlRoom;
-      if (session.roomId === urlRoom) {
-        // ブラウザリロード時はホームに戻らずそのまま復帰
-        subscribeToRoom(urlRoom);
-      }
+      if (session.roomId === urlRoom) subscribeToRoom(urlRoom);
     }
     updateRejoinCard();
   </script>
