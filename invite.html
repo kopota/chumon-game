@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ご招待QR - 注文の多すぎるゲーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #3E2723;
+      --latte: #F5EFE6;
+      --cream: #FFFDF9;
+      --sage: #6B8E78;
+      --border: #DFD3C3;
+      --text-muted: #75615A;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--latte);
+      background-image: radial-gradient(rgba(62, 39, 35, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--espresso);
+    }
+
+    .stand-card {
+      background: var(--cream);
+      border: 2px solid var(--espresso);
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(62, 39, 35, 0.14);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--sage);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', 'Noto Sans JP', serif;
+      font-size: 1.45rem;
+      margin: 0 0 14px;
+    }
+
+    .room-code {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: monospace;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 8px 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .qr-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .qr-box img {
+      display: block;
+      width: 240px;
+      height: 240px;
+    }
+
+    .url-box {
+      background: var(--latte);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--sage);
+      color: #fff;
+      margin-bottom: 10px;
+      font-family: inherit;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--espresso);
+      border: 1.5px solid var(--espresso);
+    }
+
+    .count-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="stand-card">
+    <div class="eyebrow">SCAN TO JOIN</div>
+    <h1>注文の多すぎるゲーム</h1>
+    <div class="room-code" id="roomCode">------</div>
+
+    <div>
+      <div class="qr-box">
+        <img id="qrImage" alt="参加用QRコード" />
+      </div>
+    </div>
+
+    <div class="url-box" id="joinUrlText">URLを生成中...</div>
+
+    <button class="btn" id="btnCopy">📋 招待URLをコピーする</button>
+    <button class="btn btn-outline" onclick="window.close()">ウィンドウを閉じる</button>
+
+    <div class="count-pill">現在の参加人数: <strong id="playerCount">-</strong> 人</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ★ここも index.html と同じ Firebase Console の値に書き換える★
+    const firebaseConfig = {
+  apiKey: "AIzaSyCvBKFwYfP-xG_HO3pT3xBvFfqswfu2qiM",
+  authDomain: "quiz-c6e40.firebaseapp.com",
+  projectId: "quiz-c6e40",
+  storageBucket: "quiz-c6e40.firebasestorage.app",
+  messagingSenderId: "1032003567250",
+  appId: "1:1032003567250:web:52d6344fafe82756fcb04b"
+};
+
+    const params = new URLSearchParams(location.search);
+    const roomId = (params.get("room") || "").toUpperCase();
+    document.getElementById("roomCode").textContent = roomId || "ERROR";
+
+    const baseUrl = location.href.replace(/invite\.html.*$/, "index.html");
+    const joinUrl = `${baseUrl}?room=${encodeURIComponent(roomId)}`;
+    document.getElementById("joinUrlText").textContent = joinUrl;
+
+    document.getElementById("qrImage").src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(joinUrl)}`;
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(joinUrl);
+        document.getElementById("btnCopy").textContent = "✅ コピーしました！";
+        setTimeout(() => {
+          document.getElementById("btnCopy").textContent = "📋 招待URLをコピーする";
+        }, 2000);
+      } catch {
+        prompt("このURLをコピーしてください", joinUrl);
+      }
+    });
+
+    if (roomId) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        onSnapshot(doc(db, "chumon_rooms", roomId), (snap) => {
+          if (snap.exists()) {
+            const players = snap.data().players || [];
+            document.getElementById("playerCount").textContent = players.length;
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  </script>
+</body>
+</html>
