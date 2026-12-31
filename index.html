@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>注文の多すぎるゲーム - Online Cafe</title>
+  <title>注文の多すぎる〇〇店 - Online Cafe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -501,11 +501,31 @@
     }
     .toast.show { opacity: 1; }
     .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+    /* ロビー新レイアウト */
+    .lobby-topbar { background:#232A34; color:#fff; border-radius:14px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+    .lobby-room-title { font-size:1.05rem; font-weight:700; letter-spacing:0.04em; }
+    .lobby-room-title span { color:#F4C430; font-family:monospace; font-size:1.25rem; }
+    .lobby-sub-status { font-size:0.78rem; color:#CBD5E1; margin-top:2px; }
+    .lobby-refresh-pill { background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.28); color:#fff; border-radius:999px; padding:6px 14px; font-size:0.82rem; font-weight:700; cursor:pointer; }
+    .invite-box { background:#FFFDF2; border:2px dashed #E6B84C; border-radius:16px; padding:14px; margin-bottom:14px; }
+    .invite-box-title { font-size:0.92rem; font-weight:700; color:#9A5B13; margin-bottom:10px; }
+    .invite-grid { display:grid; grid-template-columns:118px 1fr; gap:12px; align-items:center; }
+    .invite-qr-card { background:#fff; border:1px solid #E8DDD0; border-radius:12px; padding:8px; text-align:center; }
+    .invite-qr-card img { width:100%; height:auto; display:block; }
+    .invite-qr-cap { font-size:0.68rem; color:var(--text-muted); margin-top:4px; }
+    .invite-right { display:flex; flex-direction:column; gap:8px; min-width:0; }
+    .invite-url-box { background:#fff; border:1px solid #DFD3C3; border-radius:10px; padding:8px 10px; font-size:0.74rem; color:var(--text); word-break:break-all; line-height:1.35; }
+    .btn-copy-url { background:#fff; border:1px solid #D5C8B8; color:var(--text); padding:9px 10px; border-radius:10px; font-size:0.84rem; font-weight:700; cursor:pointer; }
+    .btn-line-share { background:#06C755; border:none; color:#fff; padding:9px 10px; border-radius:10px; font-size:0.84rem; font-weight:700; cursor:pointer; }
+    .member-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+    .btn-start-pink { background:#D92B4B; color:#fff; margin-top:4px; }
+    .btn-leave-lobby { background:#fff; color:var(--text); border:1.5px solid #DFD3C3; margin-top:8px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">☕ 注文の多すぎるゲーム</div>
+    <div class="brand">☕ 注文の多すぎる〇〇店</div>
     <div class="header-actions">
       <button class="icon-btn" id="btnHeaderRefresh" style="display:none;">🔄 更新</button>
       <button class="icon-btn" id="btnOpenMenu">≡</button>
@@ -517,7 +537,7 @@
     <section id="screenHome" class="screen active">
       <div class="card-chalk">
         <div style="font-size:0.75rem; letter-spacing:0.16em; color:#C89B3C; margin-bottom:4px;">ORDER OVERLOAD: CAFE</div>
-        <h1 class="title-serif" style="font-size:1.45rem; margin-bottom:6px;">注文の多すぎるゲーム</h1>
+        <h1 class="title-serif" style="font-size:1.45rem; margin-bottom:6px;">注文の多すぎる〇〇店</h1>
         <p style="margin:0; font-size:0.85rem; color:#DFD3C3; line-height:1.5;">
           LEVEL 1〜7 の注文を覚えてクリアを目指す協力記憶パーティーゲーム（スペシャルアビリティ対応）。
         </p>
@@ -537,7 +557,7 @@
       <div class="card">
         <h2>参加する（プレイヤー）</h2>
         <label for="inputPlayerName">ニックネーム</label>
-        <input type="text" id="inputPlayerName" placeholder="例：やまだ" maxlength="16" />
+        <input type="text" id="inputPlayerName" placeholder="例：そえた" maxlength="16" />
         <label for="inputJoinRoomId">部屋コード</label>
         <input type="text" id="inputJoinRoomId" placeholder="例：CAFE42" maxlength="10" style="text-transform:uppercase;" />
         <button class="btn btn-primary" id="btnJoinRoom">🪑 この部屋に参加する</button>
@@ -557,29 +577,43 @@
 
     <!-- ロビー画面 -->
     <section id="screenLobby" class="screen">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <span class="badge badge-room" id="lobbyRoomBadge">ROOM: ----</span>
-          <span class="badge" id="lobbyDeckBadge">----</span>
+      <div class="lobby-topbar">
+        <div>
+          <div class="lobby-room-title">ルーム: <span id="lobbyRoomCode">----</span></div>
+          <div class="lobby-sub-status">ロビー待機中</div>
         </div>
-        <h2 class="title-serif">オーダー待機ロビー</h2>
-        <div class="btn-row" style="margin-bottom:14px;">
-          <button class="btn btn-sage" id="btnOpenInvitePage">📱 招待ページ（QR/URL）</button>
-          <button class="btn btn-outline" id="btnLobbyRefresh">🔄 更新</button>
-        </div>
+        <button class="lobby-refresh-pill" id="btnLobbyRefresh">↻ 更新</button>
+      </div>
 
-        <hr class="divider" />
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <h3 style="margin:0;">参加者・席順（<span id="lobbyPlayerCount">0</span>人）</h3>
+      <div class="invite-box">
+        <div class="invite-box-title">🔗 友達を招待（QRコード・URL）</div>
+        <div class="invite-grid">
+          <div class="invite-qr-card">
+            <img id="lobbyQrImg" alt="招待QRコード" />
+            <div class="invite-qr-cap">スマホで読み取り</div>
+          </div>
+          <div class="invite-right">
+            <div class="invite-url-box" id="lobbyInviteUrl">URLを生成中...</div>
+            <button class="btn-copy-url" id="btnLobbyCopyUrl">🔗 URLをコピー</button>
+            <button class="btn-line-share" id="btnLobbyShareLine">💬 LINE・SNSで送る</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">参加メンバー（<span id="lobbyPlayerCount">0</span>人）</h3>
           <button class="btn btn-outline btn-sm" id="btnShuffleSeats" style="display:none;">🎲 シャッフル</button>
         </div>
         <ul class="player-list" id="lobbyPlayerList"></ul>
 
         <div id="masterLobbyControls" style="display:none;">
-          <label for="selectLobbyDeck">収録デッキ選択</label>
+          <label for="selectLobbyDeck">収録デッキ（おまかせ可）</label>
           <select id="selectLobbyDeck"></select>
-          <button class="btn btn-primary" id="btnStartGame">☕ LEVEL 1 を開始する</button>
+          <button class="btn btn-start-pink" id="btnStartGame">ゲームスタート！（3人以上推奨）</button>
         </div>
+
+        <button class="btn btn-leave-lobby" id="btnLeaveLobby">退出する</button>
       </div>
     </section>
 
@@ -685,7 +719,7 @@
       <label for="inputMasterPassCreate">マスターパスワード</label>
       <input type="password" id="inputMasterPassCreate" placeholder="パスワードを入力" />
       <label for="inputMasterNameCreate">マスター表示名</label>
-      <input type="text" id="inputMasterNameCreate" value="添田" maxlength="16" />
+      <input type="text" id="inputMasterNameCreate" value="そえた" maxlength="16" />
       <div class="btn-row">
         <button class="btn btn-outline" onclick="closeModal('modalMasterCreate')">キャンセル</button>
         <button class="btn btn-terracotta" id="btnConfirmCreateRoom">部屋を作成する</button>
@@ -1026,29 +1060,36 @@
 
       if (room.status === "lobby") {
         showScreen("screenLobby");
-        $("lobbyRoomBadge").textContent = "ROOM: " + room.roomId;
-        $("lobbyDeckBadge").textContent = room.deckName;
+        $("lobbyRoomCode").textContent = room.roomId;
         $("lobbyPlayerCount").textContent = room.players.length;
         $("masterLobbyControls").style.display = session.isMaster ? "block" : "none";
         $("btnShuffleSeats").style.display = session.isMaster ? "inline-flex" : "none";
         $("selectLobbyDeck").value = room.deckName;
 
+        const baseUrl = location.href.split("?")[0];
+        const joinUrl = `${baseUrl}?room=${encodeURIComponent(room.roomId)}`;
+        $("lobbyInviteUrl").textContent = joinUrl;
+        $("lobbyQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${encodeURIComponent(joinUrl)}`;
+
+        const colors = ["#E11D48", "#2563EB", "#16A34A", "#D97706", "#7C3AED", "#0891B2", "#DC2626"];
         const list = $("lobbyPlayerList");
         list.innerHTML = "";
         room.players.forEach((p, idx) => {
           const li = document.createElement("li");
           li.className = "player-item";
+          const dotColor = colors[idx % colors.length];
           li.innerHTML = `
-            <div style="display:flex; align-items:center; gap:8px; font-weight:700;">
-              <span class="seat-num">${idx + 1}</span>
+            <div style="display:flex; align-items:center; gap:10px; font-weight:700;">
+              <span class="member-dot" style="background:${dotColor};"></span>
               <span>${escapeHtml(p.name)}${p.id === session.playerId ? "（あなた）" : ""}</span>
-              ${p.isMaster ? '<span class="badge badge-master">マスター</span>' : ""}
             </div>
-            ${session.isMaster ? `
-              <div style="display:flex; gap:4px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${p.isMaster ? '<span class="badge" style="background:#FEF3C7; color:#B45309;">マスター</span>' : ""}
+              ${session.isMaster ? `
                 <button class="btn btn-outline btn-sm" data-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
                 <button class="btn btn-outline btn-sm" data-move="down" data-idx="${idx}" ${idx === room.players.length - 1 ? "disabled" : ""}>↓</button>
-              </div>` : ""}
+              ` : ""}
+            </div>
           `;
           list.appendChild(li);
         });
@@ -1324,11 +1365,29 @@
     $("drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
     $("btnHeaderRefresh").addEventListener("click", refreshRoomStayHere);
     $("btnLobbyRefresh").addEventListener("click", refreshRoomStayHere);
+    $("btnLobbyCopyUrl").addEventListener("click", async () => {
+      const url = $("lobbyInviteUrl").textContent;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("招待URLをコピーしました！");
+      } catch {
+        prompt("このURLをコピーしてください", url);
+      }
+    });
+    $("btnLobbyShareLine").addEventListener("click", () => {
+      const url = $("lobbyInviteUrl").textContent;
+      const text = `「注文の多すぎる〇〇店」で一緒に遊ぼう！\n部屋コード: ${session.roomId}\n${url}`;
+      window.open(`https://line.me/R/msg/text/?${encodeURIComponent(text)}`, "_blank");
+    });
+    $("btnLeaveLobby").addEventListener("click", () => {
+      if (unsubscribeRoom) { unsubscribeRoom(); unsubscribeRoom = null; }
+      updateRejoinCard();
+      showScreen("screenHome");
+    });
     $("btnGameRefresh").addEventListener("click", refreshRoomStayHere);
     $("menuBtnRefresh").addEventListener("click", () => { toggleDrawer(false); refreshRoomStayHere(); });
     $("menuBtnRules").addEventListener("click", () => { toggleDrawer(false); openModal("modalRules"); });
     $("menuBtnInvite").addEventListener("click", () => { toggleDrawer(false); window.open(`invite.html?room=${encodeURIComponent(session.roomId)}`, "_blank"); });
-    $("btnOpenInvitePage").addEventListener("click", () => window.open(`invite.html?room=${encodeURIComponent(session.roomId)}`, "_blank"));
 
     $("menuBtnGoHome").addEventListener("click", () => {
       toggleDrawer(false);
@@ -1350,7 +1409,7 @@
 
     $("btnConfirmCreateRoom").addEventListener("click", async () => {
       if ($("inputMasterPassCreate").value.trim() !== MASTER_PASSWORD) { alert("パスワードが違います"); return; }
-      const masterName = $("inputMasterNameCreate").value.trim() || "添田";
+      const masterName = $("inputMasterNameCreate").value.trim() || "そえた";
       const roomId = generateRoomId();
       session.playerName = masterName; session.roomId = roomId; session.isMaster = true; saveSession();
       await setDoc(doc(db, COLLECTION_NAME, roomId), {
