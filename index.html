@@ -608,6 +608,11 @@
         <ul class="player-list" id="lobbyPlayerList"></ul>
 
         <div id="masterLobbyControls" style="display:none;">
+          <div style="display:flex; gap:8px; margin:10px 0;">
+            <button class="btn btn-outline" id="btnAddNpc" style="flex:1;">🤖 NPCを追加（試しプレイ）</button>
+            <button class="btn btn-outline" id="btnRemoveNpc" style="flex:1;">NPCを1人減らす</button>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin:0 0 4px;">NPCはマスター端末が自動で動かします。1人＋NPCでも最後まで試せます。</p>
           <label for="selectLobbyDeck">収録デッキ（おまかせ可）</label>
           <select id="selectLobbyDeck"></select>
           <button class="btn btn-start-pink" id="btnStartGame">ゲームスタート！（3人以上推奨）</button>
@@ -621,6 +626,7 @@
     <section id="screenGame" class="screen">
       <div class="level-strip" id="levelStrip"></div>
       <div class="turn-banner" id="turnBanner">読み込み中...</div>
+      <div id="npcActionLog" style="display:none; text-align:center; font-size:0.85rem; font-weight:700; margin:6px 0;"></div>
 
       <!-- プレイヤー生存・脱落（3Dフリップ）＆手札ミニカード -->
       <div class="card" style="padding:14px;">
@@ -671,6 +677,11 @@
           ※自分の注文カードがわかったら、手番に口頭で答えてから下をタップしてください。
         </p>
         <div class="hand-grid-sheets" id="myHandGrid"></div>
+        <div id="npcHandPanel" style="display:none; margin-top:12px;">
+          <h3 style="margin:0 0 4px;">🤖 NPCの手札（マスター操作）</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin:0 0 8px;">あなたの宣言がNPCの注文に当たったら、そのカードをタップして公開してください。</p>
+          <div id="npcHandGrid"></div>
+        </div>
 
         <hr class="divider" />
 
@@ -1044,7 +1055,8 @@
         cleared,
         eliminated,
         turnIndex: 0,
-        levelResult: ""
+        levelResult: "",
+        lastAction: ""
       };
     }
 
@@ -1120,6 +1132,7 @@
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               ${p.isMaster ? '<span class="badge" style="background:#FEF3C7; color:#B45309;">マスター</span>' : ""}
+              ${p.isNpc ? '<span class="badge" style="background:#E0E7FF; color:#3730A3;">🤖 NPC</span>' : ""}
               ${session.isMaster ? `
                 <button class="btn btn-outline btn-sm" data-move="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
                 <button class="btn btn-outline btn-sm" data-move="down" data-idx="${idx}" ${idx === room.players.length - 1 ? "disabled" : ""}>↓</button>
@@ -1317,6 +1330,12 @@
         $("btnRetryLevel").style.display = (session.isMaster && room.levelResult === "failed") ? "inline-flex" : "none";
       }
 
+      const logEl = $("npcActionLog");
+      logEl.style.display = room.lastAction ? "block" : "none";
+      logEl.textContent = room.lastAction || "";
+      renderNpcHandPanel(room);
+      scheduleNpcAction(room);
+
       const sb = $("specialBar");
       sb.innerHTML = "";
       const usedMap = room.usedSpecials || {};
@@ -1346,17 +1365,150 @@
     }
 
     async function toggleCardClear(cardIdx) {
+      await toggleCardClearFor(session.playerId, cardIdx);
+    }
+
+    async function toggleCardClearFor(playerId, cardIdx) {
       const room = currentRoomData;
-      if (!room || room.eliminated?.[session.playerId] || room.levelResult) return;
-      const myHand = (room.hands[session.playerId] || []).map((c, i) => i === cardIdx ? { ...c, revealed: !c.revealed } : c);
-      const hands = { ...room.hands, [session.playerId]: myHand };
+      if (!room || room.levelResult) return;
+      const owner = room.players.find(p => p.id === playerId);
+      if (!owner) return;
+      // 自分の手札か、マスターがNPCの手札を操作する場合のみ
+      if (playerId !== session.playerId && !(session.isMaster && owner.isNpc)) return;
+      if (room.eliminated?.[playerId] && playerId === session.playerId) return;
+      const hand = (room.hands[playerId] || []).map((c, i) => i === cardIdx ? { ...c, revealed: !c.revealed } : c);
+      const hands = { ...room.hands, [playerId]: hand };
       const cleared = { ...(room.cleared || {}) };
-      cleared[session.playerId] = myHand.every(c => c.revealed);
+      cleared[playerId] = hand.length > 0 && hand.every(c => c.revealed);
       const reqClears = getRequiredClears(room.players.length, room.level || 1);
       const clearedCount = room.players.filter(p => cleared[p.id]).length;
       const levelResult = clearedCount >= reqClears ? "cleared" : "";
       const turnIndex = findNextActiveTurn(room.players, room.eliminated || {}, cleared, room.turnIndex);
       await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { hands, cleared, levelResult, turnIndex });
+    }
+
+    function renderNpcHandPanel(room) {
+      const panel = $("npcHandPanel");
+      const npcs = room.players.filter(p => p.isNpc);
+      if (!session.isMaster || room.status !== "playing" || npcs.length === 0) { panel.style.display = "none"; return; }
+      panel.style.display = "block";
+      const grid = $("npcHandGrid");
+      grid.innerHTML = "";
+      npcs.forEach(npc => {
+        const wrap = document.createElement("div");
+        wrap.style.marginBottom = "10px";
+        const hand = (room.hands && room.hands[npc.id]) || [];
+        const elim = room.eliminated && room.eliminated[npc.id];
+        wrap.innerHTML = `<div style="font-weight:700; font-size:0.85rem; margin-bottom:4px;">🤖 ${escapeHtml(npc.name)}${elim ? "（脱落中）" : ""}</div>`;
+        const row = document.createElement("div");
+        row.className = "hand-grid-sheets";
+        hand.forEach((c, idx) => {
+          const f = formatOrderText(c.name);
+          const btn = document.createElement("button");
+          btn.className = "hand-sheet-btn" + (c.revealed ? " revealed" : "") + (room.levelResult ? " disabled" : "");
+          btn.innerHTML = `<div class="order-sheet-wrap"><div class="order-sheet-text ${f.sizeClass}">${f.html}</div></div>`;
+          btn.addEventListener("click", () => toggleCardClearFor(npc.id, idx));
+          row.appendChild(btn);
+        });
+        wrap.appendChild(row);
+        grid.appendChild(wrap);
+      });
+    }
+
+    // ===== NPC自動行動（マスター端末のみ実行） =====
+    let npcTimer = null;
+    let npcScheduledKey = "";
+    function scheduleNpcAction(room) {
+      if (!session.isMaster || !room) return;
+      let key = "", delay = 1600;
+      if (room.status === "memorize") {
+        const reader = room.players.find(p => p.id === room.readerId);
+        if (!reader || !reader.isNpc) return;
+        key = `memo:${room.roomId}:${room.level}:${room.memorizeIndex}`;
+        delay = 2000;
+      } else if (room.status === "playing" && !room.levelResult) {
+        const turnP = room.players[room.turnIndex];
+        if (!turnP || !turnP.isNpc) return;
+        if (room.eliminated?.[turnP.id] || room.cleared?.[turnP.id]) return;
+        const revealed = Object.values(room.hands || {}).flat().filter(c => c.revealed).length;
+        const elimCount = Object.values(room.eliminated || {}).filter(Boolean).length;
+        key = `play:${room.roomId}:${room.level}:${room.turnIndex}:${revealed}:${elimCount}`;
+      } else return;
+      if (key === npcScheduledKey) return;
+      npcScheduledKey = key;
+      clearTimeout(npcTimer);
+      npcTimer = setTimeout(() => { npcScheduledKey = ""; runNpcAction(key); }, delay);
+    }
+
+    async function runNpcAction(expectedKey) {
+      const room = currentRoomData;
+      if (!session.isMaster || !room) return;
+      // 予約時から状態が変わっていたら（手動操作等）実行しない
+      if (room.status === "memorize") {
+        if (expectedKey !== `memo:${room.roomId}:${room.level}:${room.memorizeIndex}`) return;
+      } else if (room.status === "playing") {
+        const revealed = Object.values(room.hands || {}).flat().filter(c => c.revealed).length;
+        const elimCount = Object.values(room.eliminated || {}).filter(Boolean).length;
+        if (expectedKey !== `play:${room.roomId}:${room.level}:${room.turnIndex}:${revealed}:${elimCount}`) return;
+      }
+      try {
+        if (room.status === "memorize") {
+          const reader = room.players.find(p => p.id === room.readerId);
+          if (!reader || !reader.isNpc) return;
+          const nextIdx = (room.memorizeIndex || 0) + 1;
+          if (nextIdx >= (room.memorizeDeck || []).length) {
+            await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { status: "playing", lastAction: `🤖 ${reader.name}「読み上げ終わり！回答どうぞ」` });
+          } else {
+            await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { memorizeIndex: nextIdx });
+          }
+          return;
+        }
+        if (room.status !== "playing" || room.levelResult) return;
+        const npc = room.players[room.turnIndex];
+        if (!npc || !npc.isNpc || room.eliminated?.[npc.id] || room.cleared?.[npc.id]) return;
+
+        const missRate = Math.min(0.25, 0.08 + (room.level || 1) * 0.02);
+        // 当て先候補：自分以外・未脱落・未クリアの人の未公開カード優先
+        let targets = [];
+        room.players.forEach(p => {
+          if (p.id === npc.id || room.eliminated?.[p.id] || room.cleared?.[p.id]) return;
+          (room.hands[p.id] || []).forEach((c, idx) => { if (!c.revealed) targets.push({ owner: p, idx, name: c.name }); });
+        });
+        if (targets.length === 0) {
+          room.players.forEach(p => {
+            (room.hands[p.id] || []).forEach((c, idx) => { if (!c.revealed) targets.push({ owner: p, idx, name: c.name }); });
+          });
+        }
+        if (targets.length === 0) return;
+
+        if (Math.random() < missRate) {
+          const eliminated = { ...(room.eliminated || {}), [npc.id]: true };
+          const reqClears = getRequiredClears(room.players.length, room.level || 1);
+          const aliveCount = room.players.filter(p => !eliminated[p.id]).length;
+          const levelResult = aliveCount < reqClears ? "failed" : "";
+          const turnIndex = findNextActiveTurn(room.players, eliminated, room.cleared || {}, room.turnIndex);
+          await updateDoc(doc(db, COLLECTION_NAME, room.roomId), {
+            eliminated, levelResult, turnIndex,
+            lastAction: `🤖 ${npc.name}「えっと…注文、間違えた！」ミスで脱落`
+          });
+          return;
+        }
+        const t = targets[Math.floor(Math.random() * targets.length)];
+        const hand = (room.hands[t.owner.id] || []).map((c, i) => i === t.idx ? { ...c, revealed: true } : c);
+        const hands = { ...room.hands, [t.owner.id]: hand };
+        const cleared = { ...(room.cleared || {}) };
+        cleared[t.owner.id] = hand.length > 0 && hand.every(c => c.revealed);
+        const reqClears = getRequiredClears(room.players.length, room.level || 1);
+        const clearedCount = room.players.filter(p => cleared[p.id]).length;
+        const levelResult = clearedCount >= reqClears ? "cleared" : "";
+        const turnIndex = findNextActiveTurn(room.players, room.eliminated || {}, cleared, room.turnIndex);
+        await updateDoc(doc(db, COLLECTION_NAME, room.roomId), {
+          hands, cleared, levelResult, turnIndex,
+          lastAction: `🤖 ${npc.name}「${t.name}！」→ ${t.owner.name}さん正解`
+        });
+      } catch (e) {
+        console.error("NPC action failed", e);
+      }
     }
 
     $("btnDeclareMiss").addEventListener("click", async () => {
@@ -1503,6 +1655,25 @@
       if (session.isMaster && currentRoomData) {
         await updateDoc(doc(db, COLLECTION_NAME, currentRoomData.roomId), { players: shuffle(currentRoomData.players) });
       }
+    });
+
+    $("btnAddNpc").addEventListener("click", async () => {
+      const room = currentRoomData;
+      if (!session.isMaster || !room || room.status !== "lobby") return;
+      if (room.players.length >= 8) { showToast("最大8人までです"); return; }
+      const used = new Set(room.players.map(p => p.name));
+      let n = 1; while (used.has("NPC" + n)) n++;
+      const npc = { id: "npc_" + Math.random().toString(36).slice(2, 10), name: "NPC" + n, isMaster: false, isNpc: true };
+      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { players: [...room.players, npc] });
+    });
+
+    $("btnRemoveNpc").addEventListener("click", async () => {
+      const room = currentRoomData;
+      if (!session.isMaster || !room || room.status !== "lobby") return;
+      const idx = room.players.map((p, i) => p.isNpc ? i : -1).filter(i => i >= 0).pop();
+      if (idx === undefined) { showToast("NPCがいません"); return; }
+      const arr = [...room.players]; arr.splice(idx, 1);
+      await updateDoc(doc(db, COLLECTION_NAME, room.roomId), { players: arr });
     });
 
     $("btnStartGame").addEventListener("click", async () => {
